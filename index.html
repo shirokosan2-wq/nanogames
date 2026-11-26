@@ -4,59 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Nano Games</title>
 <style>
-/* ============ BASE ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg-base:#0a0e1a;--bg-surface:#121829;--bg-elevated:#1a2238;--bg-hover:#1f2944;
   --accent:#22d3ee;--accent-2:#06b6d4;--text-primary:#e8eefc;--text-muted:#7a87a8;
   --success:#34d399;--danger:#f87171;--gold:#fbbf24;
-  --radius:16px;--radius-sm:10px;--radius-lg:24px;
+  --radius:16px;--radius-lg:24px;
 }
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg-base);color:var(--text-primary);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
+input{font:inherit;color:inherit}
 #app{height:100dvh;position:relative;overflow:hidden}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .screen.active{display:flex}
 
-/* ============ SPLASH ============ */
+/* Splash */
 .splash{position:fixed;inset:0;background:var(--bg-base);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
 .splash.hide{opacity:0;pointer-events:none}
 .splash-logo{text-align:center;animation:splashIn .8s ease-out}
-.splash-logo h1{font-size:2rem;font-weight:800;margin-top:16px;letter-spacing:-.02em;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash-logo h1{font-size:2rem;font-weight:800;margin-top:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .splash-logo p{color:var(--text-muted);font-size:.85rem;margin-top:4px}
 @keyframes splashIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 
-/* ============ HEADER ============ */
+/* Login */
+.login-container{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px 24px;flex:1;max-width:400px;width:100%;margin:0 auto}
+.login-container h1{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
+.login-container .login-sub{color:var(--text-muted);font-size:.85rem;margin-bottom:16px;text-align:center}
+.login-container input{width:100%;padding:14px 16px;background:var(--bg-surface);border:1px solid transparent;border-radius:12px;font-size:.95rem;transition:border-color .15s}
+.login-container input:focus{outline:none;border-color:var(--accent)}
+.login-btn{width:100%;padding:14px;border-radius:12px;font-weight:700;font-size:.95rem;transition:transform .1s}
+.login-btn:active{transform:scale(.97)}
+.login-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--bg-base);margin-top:8px}
+.login-btn.secondary{background:var(--bg-surface);color:var(--text-primary)}
+.login-btn.link{background:none;color:var(--text-muted);font-size:.8rem;font-weight:500;text-decoration:underline;padding:8px}
+.error-msg{color:var(--danger);font-size:.8rem;min-height:1em;text-align:center}
+
+/* Header & Menu */
 .app-header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;gap:12px}
 .app-header.compact{padding:8px 12px;gap:8px}
 .logo{display:flex;align-items:center;gap:12px;min-width:0}
 .logo-icon{width:44px;height:44px;flex-shrink:0}
-.logo-title{font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.logo-title{font-size:1.1rem;font-weight:800;line-height:1}
 .logo-subtitle{font-size:.7rem;color:var(--text-muted);margin-top:2px}
+.user-badge{font-size:.7rem;color:var(--accent);font-weight:600}
 .header-actions{display:flex;gap:6px}
 .icon-btn{width:40px;height:40px;border-radius:12px;background:var(--bg-surface);font-size:18px;transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center}
 .icon-btn:active{background:var(--bg-hover);transform:scale(.95)}
 .screen-title{font-size:1rem;font-weight:700;flex:1;text-align:center}
 
-/* ============ MENU GRID ============ */
 .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:8px 16px 16px;overflow-y:auto;flex:1}
 .game-card{background:var(--bg-surface);border-radius:var(--radius);padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;transition:transform .15s;position:relative;overflow:hidden;min-height:130px;border:1px solid rgba(255,255,255,.03)}
-.game-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at top,rgba(34,211,238,.18) 0%,transparent 65%);opacity:0;transition:opacity .2s}
 .game-card:active{transform:scale(.96)}
-.game-card:active::before{opacity:1}
 .game-icon{font-size:38px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
-.game-name{font-size:.85rem;font-weight:700;color:var(--text-primary);line-height:1.15}
+.game-name{font-size:.85rem;font-weight:700;line-height:1.15}
 .game-desc{font-size:.65rem;color:var(--text-muted);line-height:1.2}
-.game-badge{position:absolute;top:6px;right:6px;font-size:.55rem;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--bg-elevated);color:var(--text-muted);letter-spacing:.5px;text-transform:uppercase}
 .app-footer{padding:8px 16px 12px;text-align:center}
 .app-footer p{font-size:.7rem;color:var(--text-muted)}
 
-/* ============ GAME ============ */
-.game-hud{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;background:linear-gradient(to bottom,var(--bg-base),transparent)}
+/* Game screen */
+.game-hud{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px}
 .hud-btn{width:40px;height:40px;border-radius:12px;background:var(--bg-surface);font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;color:var(--text-primary)}
 .hud-btn:active{background:var(--bg-hover);transform:scale(.95)}
 .hud-stats{display:flex;gap:20px;flex:1;justify-content:center}
@@ -64,10 +73,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .hud-label{font-size:.6rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
 .hud-value{font-size:1.15rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
 .game-area{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;min-height:0}
-.game-area canvas{display:block;border-radius:var(--radius);background:#060810;touch-action:none;box-shadow:0 0 40px rgba(34,211,238,.08)}
+.game-area canvas{display:block;border-radius:var(--radius);background:#060810;touch-action:none}
 .game-controls{padding:10px 12px 16px;display:flex;align-items:center;justify-content:center;min-height:80px;gap:16px}
 
-/* ============ D-PAD ============ */
+/* D-pad + action buttons */
 .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
 .dpad-btn{background:var(--bg-surface);border-radius:14px;font-size:18px;color:var(--text-primary);display:flex;align-items:center;justify-content:center;transition:background .1s,transform .1s}
 .dpad-btn:active{background:var(--accent);color:var(--bg-base);transform:scale(.93)}
@@ -75,8 +84,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .dpad-left{grid-column:1;grid-row:2}
 .dpad-right{grid-column:3;grid-row:2}
 .dpad-down{grid-column:2;grid-row:3}
+.action-btn{width:64px;height:64px;border-radius:50%;background:var(--bg-surface);font-size:14px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;justify-content:center;transition:background .1s,transform .1s;flex-shrink:0}
+.action-btn:active{background:var(--accent);color:var(--bg-base);transform:scale(.93)}
+.control-hint{color:var(--text-muted);font-size:.8rem;text-align:center;padding:20px}
 
-/* ============ ACHIEVEMENTS ============ */
+/* Achievements */
 .achievements-list{padding:8px 16px 24px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
 .ach-card{background:var(--bg-surface);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:8px}
 .ach-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -91,7 +103,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .ach-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
 .ach-progress-label{font-size:.65rem;color:var(--text-muted);display:flex;justify-content:space-between}
 
-/* ============ SETTINGS ============ */
+/* Settings */
 .settings-list{padding:8px 16px 24px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
 .setting-row{background:var(--bg-surface);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
 .setting-name{font-weight:600;font-size:.9rem}
@@ -100,81 +112,97 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--text-muted);border-radius:50%;transition:left .2s,background .2s}
 .switch:checked{background:var(--accent)}
 .switch:checked::after{left:21px;background:var(--bg-base)}
-.danger-btn{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:var(--danger);padding:14px;border-radius:var(--radius);font-weight:600;font-size:.85rem;margin-top:16px;transition:background .15s}
-.danger-btn:active{background:rgba(248,113,113,.2)}
+.danger-btn{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:var(--danger);padding:14px;border-radius:var(--radius);font-weight:600;font-size:.85rem;margin-top:8px}
+.logout-btn{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:var(--accent);padding:14px;border-radius:var(--radius);font-weight:600;font-size:.85rem}
 .settings-footer{text-align:center;margin-top:24px;font-size:.7rem;color:var(--text-muted);line-height:1.6}
 .muted{opacity:.5}
 
-/* ============ MODAL ============ */
+/* Modals */
 .modal-backdrop{position:fixed;inset:0;background:rgba(10,14,26,.85);display:flex;align-items:center;justify-content:center;padding:24px;z-index:100;animation:fadeIn .2s}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal{background:var(--bg-elevated);border-radius:var(--radius-lg);padding:24px;max-width:360px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:scaleIn .2s}
+.modal{background:var(--bg-elevated);border-radius:var(--radius-lg);padding:24px;max-width:360px;width:100%;display:flex;flex-direction:column;gap:16px;animation:scaleIn .2s}
 @keyframes scaleIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-title{font-size:1.4rem;font-weight:800;text-align:center;letter-spacing:-.02em}
+.modal-title{font-size:1.4rem;font-weight:800;text-align:center}
 .modal-body{text-align:center;color:var(--text-muted);font-size:.9rem;line-height:1.5}
 .modal-body .big{font-size:2rem;color:var(--accent);font-weight:800;display:block;margin:6px 0;font-variant-numeric:tabular-nums}
 .modal-body .new-best{color:var(--gold);font-weight:700;font-size:.85rem;margin-top:4px}
-.modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-.modal-btn{padding:13px 20px;border-radius:12px;font-weight:700;font-size:.9rem;transition:transform .1s,background .15s;background:var(--bg-surface);color:var(--text-primary)}
+.modal-actions{display:flex;flex-direction:column;gap:8px}
+.modal-btn{padding:13px 20px;border-radius:12px;font-weight:700;font-size:.9rem;background:var(--bg-surface);color:var(--text-primary)}
 .modal-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--bg-base)}
 .modal-btn:active{transform:scale(.97)}
 
-/* ============ TOASTS ============ */
-.achievement-toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;background:linear-gradient(135deg,var(--bg-elevated),var(--bg-surface));border:1px solid rgba(251,191,36,.4);border-radius:var(--radius);padding:14px 16px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateY(-150%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-width:400px;margin:0 auto}
+/* Toasts */
+.achievement-toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;background:linear-gradient(135deg,var(--bg-elevated),var(--bg-surface));border:1px solid rgba(251,191,36,.4);border-radius:var(--radius);padding:14px 16px;z-index:200;transform:translateY(-150%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-width:400px;margin:0 auto}
 .achievement-toast.show{transform:translateY(0)}
 .ach-tier{color:var(--gold);font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
 .ach-toast-name{font-weight:800;font-size:1rem;margin-top:2px}
 .ach-req{font-size:.75rem;color:var(--text-muted);margin-top:2px}
-.simple-toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 24px);left:50%;transform:translateX(-50%) translateY(80px);opacity:0;background:var(--bg-elevated);padding:10px 18px;border-radius:999px;font-size:.8rem;color:var(--text-primary);z-index:300;transition:transform .25s,opacity .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.simple-toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 24px);left:50%;transform:translateX(-50%) translateY(80px);opacity:0;background:var(--bg-elevated);padding:10px 18px;border-radius:999px;font-size:.8rem;z-index:300;transition:transform .25s,opacity .25s;pointer-events:none}
 .simple-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-
-/* ============ RESPONSIVE ============ */
-@media (min-width:600px){
-  .game-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-  .dpad{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px)}
-}
 </style>
 </head>
 <body>
 
 <div id="app">
-  <section id="screen-menu" class="screen active">
+  <!-- LOGIN -->
+  <section id="screen-login" class="screen">
+    <div class="login-container">
+      <svg viewBox="0 0 48 48" style="width:70px;height:70px">
+        <defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+        <rect x="4" y="10" width="40" height="30" rx="8" fill="url(#lgg)"/>
+        <circle cx="16" cy="22" r="3.5" fill="#0a0e1a"/><circle cx="32" cy="22" r="3.5" fill="#0a0e1a"/>
+        <path d="M15 30 Q24 36 33 30" stroke="#0a0e1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h1>Nano Games</h1>
+      <p class="login-sub">Login to save your scores & achievements</p>
+      <input id="login-username" placeholder="Username" autocomplete="username" maxlength="20">
+      <input id="login-password" type="password" placeholder="Password (min 4)" autocomplete="current-password">
+      <button id="login-btn" class="login-btn primary">Login</button>
+      <button id="register-btn" class="login-btn secondary">Create Account</button>
+      <button id="guest-btn" class="login-btn link">Play as Guest</button>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="screen-menu" class="screen">
     <header class="app-header">
       <div class="logo">
-        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 0 48 48">
           <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
           <rect x="4" y="10" width="40" height="30" rx="8" fill="url(#lg)"/>
           <circle cx="16" cy="22" r="3.5" fill="#0a0e1a"/><circle cx="32" cy="22" r="3.5" fill="#0a0e1a"/>
-          <circle cx="17" cy="21" r="1.2" fill="#fff"/><circle cx="33" cy="21" r="1.2" fill="#fff"/>
           <path d="M15 30 Q24 36 33 30" stroke="#0a0e1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         </svg>
         <div>
           <h1 class="logo-title">Nano Games</h1>
-          <p class="logo-subtitle">Mini Arcade Collection</p>
+          <p class="logo-subtitle" id="user-label">Guest</p>
         </div>
       </div>
       <nav class="header-actions">
-        <button class="icon-btn" id="nav-achievements" aria-label="Achievements">🏆</button>
-        <button class="icon-btn" id="nav-settings" aria-label="Settings">⚙️</button>
+        <button class="icon-btn" id="nav-achievements">🏆</button>
+        <button class="icon-btn" id="nav-settings">⚙️</button>
       </nav>
     </header>
     <main class="game-grid" id="game-grid"></main>
     <footer class="app-footer"><p id="menu-stats">0 games · 0 achievements</p></footer>
   </section>
 
+  <!-- GAME -->
   <section id="screen-game" class="screen">
     <header class="game-hud">
-      <button class="hud-btn" id="game-back" aria-label="Back">←</button>
+      <button class="hud-btn" id="game-back">←</button>
       <div class="hud-stats">
         <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value" id="hud-score">0</span></div>
         <div class="hud-stat"><span class="hud-label">Best</span><span class="hud-value" id="hud-best">0</span></div>
       </div>
-      <button class="hud-btn" id="game-pause" aria-label="Pause">⏸</button>
+      <button class="hud-btn" id="game-pause">⏸</button>
     </header>
     <div class="game-area" id="game-area"><canvas id="game-canvas"></canvas></div>
     <div class="game-controls" id="game-controls"></div>
   </section>
 
+  <!-- ACHIEVEMENTS -->
   <section id="screen-achievements" class="screen">
     <header class="app-header compact">
       <button class="hud-btn" data-back>←</button>
@@ -184,6 +212,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
     <main class="achievements-list" id="achievements-list"></main>
   </section>
 
+  <!-- SETTINGS -->
   <section id="screen-settings" class="screen">
     <header class="app-header compact">
       <button class="hud-btn" data-back>←</button>
@@ -191,6 +220,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
       <div style="width:40px"></div>
     </header>
     <main class="settings-list">
+      <div class="setting-row">
+        <div><div class="setting-name">Current User</div><div class="setting-desc" id="settings-user">Guest</div></div>
+      </div>
       <label class="setting-row">
         <div><div class="setting-name">Sound Effects</div><div class="setting-desc">Beep & feedback audio</div></div>
         <input type="checkbox" id="set-sound" class="switch">
@@ -199,10 +231,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
         <div><div class="setting-name">Vibration</div><div class="setting-desc">Haptic feedback (mobile)</div></div>
         <input type="checkbox" id="set-vibration" class="switch">
       </label>
-      <button class="danger-btn" id="btn-reset">Reset All Data</button>
+      <button class="logout-btn" id="btn-logout">Logout</button>
+      <button class="danger-btn" id="btn-reset">Reset My Data</button>
       <div class="settings-footer">
-        <p>Nano Games · HTML5 Edition · v1.0.0</p>
-        <p class="muted">Ported from ESP32 original</p>
+        <p>Nano Games · HTML5 Edition · v2.0.0</p>
+        <p class="muted">20 games · 60 achievements</p>
       </div>
     </main>
   </section>
@@ -212,7 +245,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 
 <div class="splash" id="splash">
   <div class="splash-logo">
-    <svg viewBox="0 0 48 48" style="width:80px;height:80px" aria-hidden="true">
+    <svg viewBox="0 0 48 48" style="width:80px;height:80px">
       <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
       <rect x="4" y="10" width="40" height="30" rx="8" fill="url(#lg2)"/>
       <circle cx="16" cy="22" r="3.5" fill="#0a0e1a"/><circle cx="32" cy="22" r="3.5" fill="#0a0e1a"/>
@@ -225,118 +258,249 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 
 <script>
 /* ============================================================
-   NANO GAMES — SINGLE FILE EDITION
-   Semua modul dalam satu file untuk kemudahan setup.
+   CORE
    ============================================================ */
+window.NanoGames = { games: [] };
+NanoGames.registerGame = function(d) { NanoGames.games.push(d); };
+NanoGames.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+NanoGames.rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 
-/* ============ CORE ============ */
-window.NanoGames = window.NanoGames || {};
-NanoGames.games = [];
-NanoGames.registerGame = function(def){ NanoGames.games.push(def); };
-NanoGames.getGame = function(id){ return NanoGames.games.find(g => g.id === id); };
-NanoGames.clamp = function(v,min,max){ return Math.max(min, Math.min(max, v)); };
+/* ============================================================
+   AUTH — login/register/guest, per-user storage key
+   ============================================================ */
+const Auth = (() => {
+  const USERS_KEY = 'nanogames:v2:users';
+  const CURRENT_KEY = 'nanogames:v2:current';
+  let current = null;
 
-/* ============ STORAGE ============ */
-const Storage = (() => {
-  const KEY = 'nanogames:v1';
-  let data = { highscores:{}, achievements:{}, settings:{ sound:true, vibration:true } };
-  function load(){
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) {
-        const p = JSON.parse(raw);
-        data.highscores = p.highscores || {};
-        data.achievements = p.achievements || {};
-        data.settings = Object.assign(data.settings, p.settings || {});
-      }
-    } catch(e){ console.warn('Storage load failed', e); }
+  function hash(pw) {
+    let h = 5381;
+    for (let i = 0; i < pw.length; i++) h = ((h << 5) + h) + pw.charCodeAt(i);
+    return 'h' + (h >>> 0);
   }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch(e) { return {}; }
+  }
+  function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
   return {
-    init: load,
-    getHighscore(id){ return data.highscores[id] || 0; },
-    setHighscore(id, score){
-      const cur = data.highscores[id] || 0;
-      if (score > cur) { data.highscores[id] = score; save(); return true; }
-      return false;
+    init() {
+      current = localStorage.getItem(CURRENT_KEY) || null;
+      return current;
     },
-    getAchievementLevel(id){ return data.achievements[id] || 0; },
-    setAchievementLevel(id, lvl){ if (lvl > (data.achievements[id]||0)) { data.achievements[id] = lvl; save(); } },
-    getSetting(k){ return data.settings[k]; },
-    setSetting(k,v){ data.settings[k] = v; save(); },
-    reset(){ data = { highscores:{}, achievements:{}, settings:{ sound:true, vibration:true } }; save(); }
-  };
-})();
+    getCurrent() { return current; },
+    isGuest() { return current === 'guest'; },
+    isLoggedIn() { return !!current; },
 
-/* ============ AUDIO ============ */
-const Audio = (() => {
-  let ctx = null, enabled = true;
-  function ensure(){ if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ctx && ctx.state==='suspended') ctx.resume(); }
-  function tone(freq, ms, type='square', vol=0.07){
-    if(!enabled) return; ensure(); if(!ctx) return;
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.value = freq;
-    const now = ctx.currentTime, dur = ms/1000;
-    g.gain.setValueAtTime(vol, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now+dur);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(now); o.stop(now+dur);
-  }
-  return {
-    setEnabled(v){ enabled = v; },
-    unlock(){ ensure(); },
-    click(){ tone(1000, 30); },
-    tap(){ tone(700, 25, 'sine'); },
-    eat(){ tone(880, 70, 'sine', 0.09); },
-    hit(){ tone(200, 150, 'sawtooth', 0.09); },
-    jump(){ tone(600, 80, 'square', 0.07); },
-    success(){ tone(523,90,'sine'); setTimeout(()=>tone(659,90,'sine'),90); setTimeout(()=>tone(784,140,'sine'),180); },
-    gameOver(){
-      tone(494,200); setTimeout(()=>tone(440,120),220); setTimeout(()=>tone(466,120),350); setTimeout(()=>tone(392,400),490);
+    register(username, password) {
+      username = (username || '').trim().toLowerCase();
+      if (username.length < 3) return { ok: false, err: 'Username minimal 3 karakter' };
+      if (username === 'guest') return { ok: false, err: 'Username "guest" tidak boleh' };
+      if (!/^[a-z0-9_]+$/.test(username)) return { ok: false, err: 'Hanya huruf, angka, underscore' };
+      if (!password || password.length < 4) return { ok: false, err: 'Password minimal 4 karakter' };
+      const users = getUsers();
+      if (users[username]) return { ok: false, err: 'Username sudah dipakai' };
+      users[username] = { pass: hash(password), created: Date.now() };
+      saveUsers(users);
+      return { ok: true };
+    },
+
+    login(username, password) {
+      username = (username || '').trim().toLowerCase();
+      const users = getUsers();
+      if (!users[username]) return { ok: false, err: 'User tidak ditemukan' };
+      if (users[username].pass !== hash(password)) return { ok: false, err: 'Password salah' };
+      current = username;
+      localStorage.setItem(CURRENT_KEY, current);
+      return { ok: true };
+    },
+
+    loginAsGuest() {
+      current = 'guest';
+      localStorage.setItem(CURRENT_KEY, current);
+      return { ok: true };
+    },
+
+    logout() {
+      current = null;
+      localStorage.removeItem(CURRENT_KEY);
     }
   };
 })();
 
-/* ============ INPUT ============ */
-const Input = (() => {
-  function swipe(el, cb){
-    let sx=0,sy=0,touching=false;
-    el.addEventListener('touchstart', e => { const t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; touching=true; }, {passive:true});
-    el.addEventListener('touchend', e => {
-      if(!touching) return; touching=false;
-      const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-      const adx=Math.abs(dx), ady=Math.abs(dy);
-      if(Math.max(adx,ady)<24) return;
-      cb(adx>ady ? (dx>0?'right':'left') : (dy>0?'down':'up'));
-    }, {passive:true});
-    let mdown=false, mx=0, my=0;
-    el.addEventListener('mousedown', e => { mx=e.clientX; my=e.clientY; mdown=true; });
-    el.addEventListener('mouseup', e => {
-      if(!mdown) return; mdown=false;
-      const dx=e.clientX-mx, dy=e.clientY-my;
-      if(Math.max(Math.abs(dx),Math.abs(dy))<24) return;
-      cb(Math.abs(dx)>Math.abs(dy) ? (dx>0?'right':'left') : (dy>0?'down':'up'));
-    });
+/* ============================================================
+   STORAGE — per-user
+   ============================================================ */
+const Storage = (() => {
+  let data = null;
+  let key = null;
+
+  function defaultData() {
+    return { highscores: {}, achievements: {}, settings: { sound: true, vibration: true } };
   }
-  function keyboard(cb){
-    const map = {
-      ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',
-      w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right',
-      ' ':'a',z:'a',Z:'a',x:'b',X:'b',
-      Escape:'pause',p:'pause',P:'pause'
-    };
-    document.addEventListener('keydown', e => {
-      if(e.repeat) return;
-      const a = map[e.key];
-      if(a){ e.preventDefault(); cb(a); }
-    });
+  function load() {
+    if (!Auth.isLoggedIn()) { data = defaultData(); key = null; return; }
+    key = 'nanogames:v2:data:' + Auth.getCurrent();
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        const p = JSON.parse(raw);
+        data = {
+          highscores: p.highscores || {},
+          achievements: p.achievements || {},
+          settings: Object.assign({ sound: true, vibration: true }, p.settings || {})
+        };
+      } else data = defaultData();
+    } catch(e) { data = defaultData(); }
   }
-  return { swipe, keyboard };
+  function save() {
+    if (!key) return;
+    try { localStorage.setItem(key, JSON.stringify(data)); } catch(e) {}
+  }
+
+  return {
+    load,
+    getHighscore(id) { return data.highscores[id] || 0; },
+    setHighscore(id, score) {
+      const cur = data.highscores[id] || 0;
+      if (score > cur) { data.highscores[id] = score; save(); return true; }
+      return false;
+    },
+    getAchievementLevel(id) { return data.achievements[id] || 0; },
+    setAchievementLevel(id, lvl) {
+      if (lvl > (data.achievements[id] || 0)) { data.achievements[id] = lvl; save(); }
+    },
+    getSetting(k) { return data.settings[k]; },
+    setSetting(k, v) { data.settings[k] = v; save(); },
+    reset() { data = defaultData(); save(); }
+  };
 })();
 
-/* ============ GAME BASE ============ */
+/* ============================================================
+   AUDIO
+   ============================================================ */
+const Audio = (() => {
+  let ctx = null, enabled = true;
+  function ensure() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+  function tone(freq, ms, type = 'square', vol = 0.07) {
+    if (!enabled) return; ensure(); if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    const now = ctx.currentTime, dur = ms / 1000;
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + dur);
+  }
+  return {
+    setEnabled(v) { enabled = v; },
+    unlock() { ensure(); },
+    click() { tone(1000, 30); },
+    tap() { tone(700, 25, 'sine'); },
+    eat() { tone(880, 70, 'sine', 0.09); },
+    hit() { tone(200, 150, 'sawtooth', 0.09); },
+    jump() { tone(600, 80, 'square', 0.07); },
+    score() { tone(1047, 60, 'sine', 0.08); },
+    success() {
+      tone(523, 90, 'sine');
+      setTimeout(() => tone(659, 90, 'sine'), 90);
+      setTimeout(() => tone(784, 140, 'sine'), 180);
+    },
+    gameOver() {
+      tone(494, 200); setTimeout(() => tone(440, 120), 220);
+      setTimeout(() => tone(466, 120), 350); setTimeout(() => tone(392, 400), 490);
+    }
+  };
+})();
+
+/* ============================================================
+   INPUT
+   ============================================================ */
+const Input = (() => {
+  function pt(el, e) {
+    const r = el.getBoundingClientRect();
+    const t = e.changedTouches ? e.changedTouches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top, w: r.width, h: r.height };
+  }
+
+  function swipe(el, cb) {
+    let sx = 0, sy = 0, touching = false;
+    el.addEventListener('touchstart', e => { const p = pt(el, e); sx = p.x; sy = p.y; touching = true; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (!touching) return; touching = false;
+      const p = pt(el, e);
+      const dx = p.x - sx, dy = p.y - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      cb(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    }, { passive: true });
+    let md = false, mx = 0, my = 0;
+    el.addEventListener('mousedown', e => { const p = pt(el, e); mx = p.x; my = p.y; md = true; });
+    el.addEventListener('mouseup', e => {
+      if (!md) return; md = false;
+      const p = pt(el, e), dx = p.x - mx, dy = p.y - my;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      cb(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    });
+  }
+
+  function tap(el, cb) {
+    el.addEventListener('click', e => { const p = pt(el, e); cb(p.x / p.w, p.y / p.h); });
+    el.addEventListener('touchend', e => {
+      if (e.changedTouches.length > 1) return;
+      e.preventDefault();
+      const p = pt(el, e);
+      cb(p.x / p.w, p.y / p.h);
+    }, { passive: false });
+  }
+
+  function drag(el, cb) {
+    let dragging = false;
+    const start = e => {
+      const p = pt(el, e);
+      dragging = true;
+      cb(p.x / p.w, p.y / p.h, 'start');
+    };
+    const move = e => {
+      if (!dragging) return;
+      e.preventDefault();
+      const p = pt(el, e);
+      cb(p.x / p.w, p.y / p.h, 'move');
+    };
+    const end = () => { if (!dragging) return; dragging = false; cb(0, 0, 'end'); };
+    el.addEventListener('touchstart', start, { passive: true });
+    el.addEventListener('touchmove', move, { passive: false });
+    el.addEventListener('touchend', end);
+    el.addEventListener('mousedown', start);
+    el.addEventListener('mousemove', move);
+    el.addEventListener('mouseup', end);
+    el.addEventListener('mouseleave', end);
+  }
+
+  function keyboard(cb) {
+    const map = {
+      ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+      w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right',
+      ' ': 'a', z: 'a', Z: 'a', x: 'b', X: 'b',
+      Escape: 'pause', p: 'pause', P: 'pause'
+    };
+    document.addEventListener('keydown', e => {
+      if (e.repeat) return;
+      const a = map[e.key];
+      if (a) { e.preventDefault(); cb(a); }
+    });
+  }
+
+  return { swipe, tap, drag, keyboard };
+})();
+
+/* ============================================================
+   GAME BASE
+   ============================================================ */
 class GameBase {
-  constructor(canvas){
+  constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.W = 0; this.H = 0;
@@ -346,327 +510,1401 @@ class GameBase {
     this._onResize = this._onResize.bind(this);
     this._loop = this._loop.bind(this);
   }
-  getAspectRatio(){ return 1; }
-  start(){ this.resize(); window.addEventListener('resize', this._onResize); this.lastTime = performance.now(); this.rafId = requestAnimationFrame(this._loop); }
-  stop(){ this.destroyed = true; window.removeEventListener('resize', this._onResize); if(this.rafId) cancelAnimationFrame(this.rafId); }
-  pause(){ this.paused = true; }
-  resume(){ this.paused = false; this.lastTime = performance.now(); }
-  resize(){
+  getAspectRatio() { return 1; }
+  getControls() { return 'tap'; }
+  start() { this.resize(); window.addEventListener('resize', this._onResize); this.lastTime = performance.now(); this.rafId = requestAnimationFrame(this._loop); }
+  stop() { this.destroyed = true; window.removeEventListener('resize', this._onResize); if (this.rafId) cancelAnimationFrame(this.rafId); }
+  pause() { this.paused = true; }
+  resume() { this.paused = false; this.lastTime = performance.now(); }
+  resize() {
     const parent = this.canvas.parentElement;
     const pr = parent.getBoundingClientRect();
     const aspect = this.getAspectRatio();
     let w = pr.width - 16, h = pr.height - 16;
-    if (w/h > aspect) w = h*aspect; else h = w/aspect;
+    if (w / h > aspect) w = h * aspect; else h = w / aspect;
     const dpr = window.devicePixelRatio || 1;
-    this.canvas.width = Math.max(1, Math.round(w*dpr));
-    this.canvas.height = Math.max(1, Math.round(h*dpr));
+    this.canvas.width = Math.max(1, Math.round(w * dpr));
+    this.canvas.height = Math.max(1, Math.round(h * dpr));
     this.canvas.style.width = w + 'px';
     this.canvas.style.height = h + 'px';
-    this.ctx.setTransform(dpr,0,0,dpr,0,0);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.W = w; this.H = h;
-    if(this.onResize) this.onResize();
+    if (this.onResize) this.onResize();
   }
-  _onResize(){ if(!this.destroyed) this.resize(); }
-  _loop(t){
-    if(this.destroyed) return;
-    const dt = Math.min(0.1, (t - this.lastTime)/1000);
+  _onResize() { if (!this.destroyed) this.resize(); }
+  _loop(t) {
+    if (this.destroyed) return;
+    const dt = Math.min(0.1, (t - this.lastTime) / 1000);
     this.lastTime = t;
-    if(!this.paused && !this.over) this.update(dt);
+    if (!this.paused && !this.over) this.update(dt);
     this.render();
     this.rafId = requestAnimationFrame(this._loop);
   }
-  update(dt){} render(){} onInput(action, state){}
-  setScore(s){ this._score = s; if(this.onScoreChange) this.onScoreChange(s); }
-  triggerGameOver(score){ if(this.over) return; this.over = true; if(this.onGameOver) this.onGameOver(score); }
+  update(dt) {} render() {} onInput() {} onTap() {} onDrag() {}
+  setScore(s) { if (this.onScoreChange) this.onScoreChange(s); }
+  gameOver(score) { if (this.over) return; this.over = true; if (this.onGameOver) this.onGameOver(score); }
+  /* Common draw helpers */
+  bg() { this.ctx.fillStyle = '#060810'; this.ctx.fillRect(0, 0, this.W, this.H); }
+  rect(x, y, w, h, c) { this.ctx.fillStyle = c; this.ctx.fillRect(x, y, w, h); }
+  circle(x, y, r, c) { this.ctx.fillStyle = c; this.ctx.beginPath(); this.ctx.arc(x, y, r, 0, Math.PI * 2); this.ctx.fill(); }
+  text(str, x, y, size, c = '#fff', align = 'center') {
+    const ctx = this.ctx;
+    ctx.fillStyle = c; ctx.font = `bold ${size}px system-ui`;
+    ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.fillText(str, x, y);
+  }
+  rrect(x, y, w, h, r, c) {
+    const ctx = this.ctx;
+    ctx.fillStyle = c; ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath(); ctx.fill();
+  }
 }
 
-/* ============ SNAKE GAME ============ */
+/* ============================================================
+   1. SNAKE
+   ============================================================ */
 class SnakeGame extends GameBase {
-  constructor(canvas){ super(canvas); this.GRID = 20; this.reset(); }
-  reset(){
+  getAspectRatio() { return 1; }
+  getControls() { return 'dpad'; }
+  reset() {
+    this.GRID = 20;
     this.snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
     this.dir = {x:1,y:0}; this.nextDir = {x:1,y:0};
-    this.food = this._spawnFood();
-    this.score = 0; this.stepMs = 150; this.accumMs = 0;
-    this.alive = true; this.deathFlash = 0;
-    this.setScore(0);
-    this._cellSize = 0; this._offsetX = 0; this._offsetY = 0;
-    this._computeBoard();
+    this.food = this._spawn();
+    this.score = 0; this.stepMs = 150; this.accum = 0;
+    this.alive = true; this.setScore(0);
+    this._calc();
   }
-  getAspectRatio(){ return 1; }
-  _computeBoard(){
-    const size = Math.min(this.W, this.H);
-    this._cellSize = size / this.GRID;
-    this._offsetX = (this.W - size) / 2;
-    this._offsetY = (this.H - size) / 2;
+  _calc() {
+    const s = Math.min(this.W, this.H);
+    this.cs = s / this.GRID;
+    this.ox = (this.W - s) / 2;
+    this.oy = (this.H - s) / 2;
   }
-  onResize(){ this._computeBoard(); }
-  _spawnFood(){
-    for(let i=0;i<1000;i++){
-      const x = Math.floor(Math.random()*this.GRID);
-      const y = Math.floor(Math.random()*this.GRID);
-      if(!this.snake.some(s => s.x===x && s.y===y)) return {x,y};
+  onResize() { this._calc(); }
+  _spawn() {
+    for (let i = 0; i < 500; i++) {
+      const x = NanoGames.rand(0, this.GRID - 1), y = NanoGames.rand(0, this.GRID - 1);
+      if (!this.snake.some(s => s.x === x && s.y === y)) return {x,y};
     }
     return {x:0,y:0};
   }
-  update(dt){
-    if(!this.alive){ this.deathFlash = Math.max(0, this.deathFlash - dt); return; }
-    this.accumMs += dt*1000;
-    if(this.accumMs < this.stepMs) return;
-    this.accumMs = 0;
+  update(dt) {
+    if (!this.alive) return;
+    this.accum += dt * 1000;
+    if (this.accum < this.stepMs) return;
+    this.accum = 0;
     this.dir = this.nextDir;
-    const head = this.snake[0];
-    const nx = head.x + this.dir.x, ny = head.y + this.dir.y;
-    if(nx<0 || nx>=this.GRID || ny<0 || ny>=this.GRID) return this._die();
-    for(let i=0;i<this.snake.length-1;i++){
-      if(this.snake[i].x===nx && this.snake[i].y===ny) return this._die();
+    const h = this.snake[0], nx = h.x + this.dir.x, ny = h.y + this.dir.y;
+    if (nx < 0 || nx >= this.GRID || ny < 0 || ny >= this.GRID) return this._die();
+    for (let i = 0; i < this.snake.length - 1; i++) {
+      if (this.snake[i].x === nx && this.snake[i].y === ny) return this._die();
     }
     this.snake.unshift({x:nx,y:ny});
-    if(nx===this.food.x && ny===this.food.y){
+    if (nx === this.food.x && ny === this.food.y) {
       this.score++; this.setScore(this.score);
-      this.food = this._spawnFood();
-      this.stepMs = Math.max(60, 150 - this.score*3);
+      this.food = this._spawn();
+      this.stepMs = Math.max(60, 150 - this.score * 3);
       Audio.eat();
-      if(navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate(15);
+      if (navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate(15);
     } else this.snake.pop();
   }
-  _die(){
-    this.alive = false; this.deathFlash = 0.6; Audio.hit();
-    if(navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate([50,30,50]);
-    setTimeout(() => this.triggerGameOver(this.score), 350);
+  _die() {
+    this.alive = false; Audio.hit();
+    if (navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate([50,30,50]);
+    setTimeout(() => this.gameOver(this.score), 300);
   }
-  render(){
-    const ctx = this.ctx, W = this.W, H = this.H;
-    const cs = this._cellSize, ox = this._offsetX, oy = this._offsetY;
-    ctx.fillStyle = '#060810'; ctx.fillRect(0,0,W,H);
-    const boardSize = cs * this.GRID;
-    ctx.fillStyle = '#0b0f1c'; ctx.fillRect(ox,oy,boardSize,boardSize);
-    ctx.strokeStyle = 'rgba(34,211,238,0.04)'; ctx.lineWidth = 1;
-    for(let i=1;i<this.GRID;i++){
-      ctx.beginPath(); ctx.moveTo(ox+i*cs,oy); ctx.lineTo(ox+i*cs,oy+boardSize); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(ox,oy+i*cs); ctx.lineTo(ox+boardSize,oy+i*cs); ctx.stroke();
-    }
-    const fx = ox + this.food.x*cs, fy = oy + this.food.y*cs;
-    ctx.fillStyle = '#f87171';
-    ctx.beginPath(); ctx.arc(fx+cs/2, fy+cs/2, cs*0.36, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.beginPath(); ctx.arc(fx+cs*0.38, fy+cs*0.38, cs*0.1, 0, Math.PI*2); ctx.fill();
-    for(let i=this.snake.length-1;i>=0;i--){
-      const s = this.snake[i];
-      const px = ox+s.x*cs, py = oy+s.y*cs, pad = cs*0.08;
-      if(i===0){
-        const grad = ctx.createLinearGradient(px,py,px+cs,py+cs);
-        grad.addColorStop(0,'#22d3ee'); grad.addColorStop(1,'#06b6d4');
-        ctx.fillStyle = grad;
-      } else {
-        const t = 1 - (i/this.snake.length)*0.6;
-        const g = Math.round(180+75*t), b = Math.round(100+155*t);
-        ctx.fillStyle = `rgb(34,${g},${b})`;
-      }
-      if(this.alive){
-        this._roundRect(px+pad, py+pad, cs-pad*2, cs-pad*2, cs*0.22); ctx.fill();
-      } else {
-        ctx.fillStyle = `rgba(248,113,113,${this.deathFlash*1.5})`;
-        this._roundRect(px+pad, py+pad, cs-pad*2, cs-pad*2, cs*0.22); ctx.fill();
-      }
-    }
-    if(this.alive && this.snake.length>0){
-      const s = this.snake[0];
-      const px = ox+s.x*cs, py = oy+s.y*cs;
-      const cx = px+cs/2, cy = py+cs/2;
-      const ex = cs*0.18, r = cs*0.08;
-      let e1x=cx-ex, e2x=cx+ex, e1y=cy-ex, e2y=cy-ex;
-      if(this.dir.x===1){ e1x=cx+ex; e2x=cx+ex; e1y=cy-ex; e2y=cy+ex; }
-      if(this.dir.x===-1){ e1x=cx-ex; e2x=cx-ex; e1y=cy-ex; e2y=cy+ex; }
-      if(this.dir.y===1){ e1x=cx-ex; e2x=cx+ex; e1y=cy+ex; e2y=cy+ex; }
-      if(this.dir.y===-1){ e1x=cx-ex; e2x=cx+ex; e1y=cy-ex; e2y=cy-ex; }
-      ctx.fillStyle = '#0a0e1a';
-      ctx.beginPath(); ctx.arc(e1x,e1y,r,0,Math.PI*2); ctx.fill();
-      ctx.beginPath(); ctx.arc(e2x,e2y,r,0,Math.PI*2); ctx.fill();
-    }
+  render() {
+    this.bg();
+    const { cs, ox, oy, GRID, ctx } = this;
+    ctx.fillStyle = '#0b0f1c'; ctx.fillRect(ox, oy, cs * GRID, cs * GRID);
+    this.circle(ox + this.food.x * cs + cs/2, oy + this.food.y * cs + cs/2, cs*0.36, '#f87171');
+    this.snake.forEach((s, i) => {
+      const t = 1 - (i / this.snake.length) * 0.6;
+      this.rrect(ox + s.x * cs + 2, oy + s.y * cs + 2, cs - 4, cs - 4, cs*0.22,
+        i === 0 ? '#22d3ee' : `rgb(34,${Math.round(180+75*t)},${Math.round(100+155*t)})`);
+    });
   }
-  _roundRect(x,y,w,h,r){
-    const ctx = this.ctx;
-    ctx.beginPath();
-    ctx.moveTo(x+r,y);
-    ctx.arcTo(x+w,y,x+w,y+h,r);
-    ctx.arcTo(x+w,y+h,x,y+h,r);
-    ctx.arcTo(x,y+h,x,y,r);
-    ctx.arcTo(x,y,x+w,y,r);
-    ctx.closePath();
-  }
-  onInput(action, state){
-    if(state!=='press' || !this.alive) return;
-    const map = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
-    const nd = map[action];
-    if(!nd) return;
-    if(nd.x===-this.dir.x && nd.y===-this.dir.y) return;
-    this.nextDir = nd;
+  onInput(a, st) {
+    if (st !== 'press' || !this.alive) return;
+    const m = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
+    const n = m[a]; if (!n) return;
+    if (n.x === -this.dir.x && n.y === -this.dir.y) return;
+    this.nextDir = n;
   }
 }
 
-/* ============ GAME REGISTRY ============ */
-NanoGames.registerGame({
-  id:'snake', name:'Snake', desc:'Makan apel, hindari ekor', icon:'🐍', color:'#22d3ee',
-  aspect:1, achievements:[5,15,25],
-  factory: (c) => new SnakeGame(c)
-});
-
-const soonGames = [
-  {id:'dino',name:'Dino Run',desc:'Lompati kaktus',icon:'🦖',color:'#4ade80',aspect:2,achievements:[5,15,30]},
-  {id:'flappy',name:'Flappy Bird',desc:'Terbang melewati pipa',icon:'🐦',color:'#fbbf24',aspect:9/16,achievements:[3,10,20]},
-  {id:'breakout',name:'Breakout',desc:'Hancurkan bata',icon:'🧱',color:'#fb923c',aspect:4/3,achievements:[8,16,24]},
-  {id:'shooter',name:'Shooter',desc:'Tembak musuh',icon:'🚀',color:'#22d3ee',aspect:9/16,achievements:[5,15,30]},
-  {id:'tetris',name:'Tetris',desc:'Susun blok',icon:'🧩',color:'#a78bfa',aspect:3/5,achievements:[10,25,50]},
-  {id:'racing',name:'Racing',desc:'Hindari mobil',icon:'🏎️',color:'#f87171',aspect:9/16,achievements:[10,25,50]},
-  {id:'tank',name:'Tank Battle',desc:'Hancurkan tank musuh',icon:'🎯',color:'#facc15',aspect:1,achievements:[5,15,30]},
-  {id:'catch',name:'Catch Ball',desc:'Tangkap bola',icon:'🏀',color:'#fb923c',aspect:4/3,achievements:[10,25,50]},
-  {id:'pingpong',name:'Ping Pong',desc:'Pantulkan bola',icon:'🏓',color:'#60a5fa',aspect:4/3,achievements:[3,7,10]},
-  {id:'doodle',name:'Doodle Jump',desc:'Lompat ke atas',icon:'🦘',color:'#4ade80',aspect:9/16,achievements:[20,50,100]},
-  {id:'bomb',name:'Bomb Defuse',desc:'Potong kabel bom',icon:'💣',color:'#f87171',aspect:4/3,achievements:[5,10,20]},
-  {id:'whack',name:'Whack A Mole',desc:'Pukul tikus',icon:'🔨',color:'#fbbf24',aspect:1,achievements:[20,40,60]},
-  {id:'simon',name:'Simon Says',desc:'Ingat urutan',icon:'🎨',color:'#a78bfa',aspect:1,achievements:[5,15,30]},
-  {id:'memory',name:'Memory Card',desc:'Cocokkan kartu',icon:'🃏',color:'#a78bfa',aspect:1,achievements:[20,15,10],inverse:true},
-  {id:'asteroid',name:'Asteroid',desc:'Hancurkan asteroid',icon:'☄️',color:'#94a3b8',aspect:1,achievements:[30,60,100]},
-  {id:'frogger',name:'Frogger',desc:'Seberangi jalan',icon:'🐸',color:'#4ade80',aspect:9/16,achievements:[3,6,10]},
-  {id:'dodge',name:'Dodge Ball',desc:'Hindari bola',icon:'🎳',color:'#60a5fa',aspect:1,achievements:[15,30,50]},
-  {id:'fruit',name:'Fruit Ninja',desc:'Tebas buah',icon:'🍉',color:'#f87171',aspect:9/16,achievements:[20,40,70]},
-  {id:'treasure',name:'Treasure Hunter',desc:'Cari harta karun',icon:'💎',color:'#fbbf24',aspect:1,achievements:[10,20,35]}
-];
-soonGames.forEach(g => NanoGames.registerGame(Object.assign({ status:'soon' }, g)));
-
-/* ============ UI ============ */
-const UI = (() => {
-  function showScreen(name){
-    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-    const el = document.getElementById('screen-'+name);
-    if(el) el.classList.add('active');
+/* ============================================================
+   2. DINO RUN
+   ============================================================ */
+class DinoGame extends GameBase {
+  getAspectRatio() { return 2; }
+  getControls() { return 'tap'; }
+  reset() {
+    this.y = 0; this.vy = 0; this.ground = 40;
+    this.obs = []; this.timer = 1; this.speed = 200; this.dist = 0;
+    this.score = 0; this.setScore(0);
   }
-  function renderMenu(){
+  update(dt) {
+    const gy = this.H - this.ground;
+    const dinoH = 36;
+    this.vy += 2200 * dt;
+    this.y += this.vy * dt;
+    if (this.y + dinoH >= gy) { this.y = gy - dinoH; this.vy = 0; this.onGround = true; }
+    else this.onGround = false;
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.obs.push({ x: this.W, w: 22, h: 32 });
+      this.timer = Math.max(0.5, 1.2 - this.dist / 800);
+    }
+    this.obs.forEach(o => o.x -= this.speed * dt);
+    this.obs = this.obs.filter(o => o.x + o.w > 0);
+    this.dist += dt * this.speed / 10;
+    const s = Math.floor(this.dist);
+    if (s !== this.score) { this.score = s; this.setScore(s); }
+    this.speed = 200 + Math.min(300, this.score * 3);
+    const dx = 40, dh = dinoH;
+    for (const o of this.obs) {
+      if (dx + 30 > o.x && dx < o.x + o.w && this.y + dh > gy - o.h) {
+        Audio.hit();
+        return this.gameOver(this.score);
+      }
+    }
+  }
+  onTap() {
+    if (this.onGround !== false) {
+      this.vy = -750;
+      Audio.jump();
+    }
+  }
+  render() {
+    this.bg();
+    const gy = this.H - this.ground;
+    this.rect(0, gy, this.W, 2, '#22d3ee44');
+    // dino
+    this.rrect(40, this.y, 30, 36, 6, '#22d3ee');
+    this.circle(58, this.y + 10, 3, '#fff');
+    // obstacles
+    this.obs.forEach(o => {
+      this.rrect(o.x, gy - o.h, o.w, o.h, 4, '#f87171');
+    });
+    this.text(this.score + 'm', this.W - 12, 20, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   3. FLAPPY BIRD
+   ============================================================ */
+class FlappyGame extends GameBase {
+  getAspectRatio() { return 9 / 16; }
+  getControls() { return 'tap'; }
+  reset() {
+    this.y = this.H / 2; this.vy = 0;
+    this.pipes = []; this.timer = 0.5; this.score = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.vy += 1400 * dt;
+    this.y += this.vy * dt;
+    if (this.y < 0 || this.y > this.H) { Audio.hit(); return this.gameOver(this.score); }
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      const gap = 130, py = NanoGames.rand(60, this.H - 60 - gap);
+      this.pipes.push({ x: this.W, y: py, gap, passed: false });
+      this.timer = 1.4;
+    }
+    this.pipes.forEach(p => p.x -= 130 * dt);
+    this.pipes = this.pipes.filter(p => p.x > -80);
+    const bx = this.W * 0.3, by = this.y, bw = 26, bh = 26;
+    for (const p of this.pipes) {
+      if (!p.passed && p.x + 50 < bx) { p.passed = true; this.score++; this.setScore(this.score); Audio.score(); }
+      if (bx + bw > p.x && bx < p.x + 50) {
+        if (by < p.y || by + bh > p.y + p.gap) { Audio.hit(); return this.gameOver(this.score); }
+      }
+    }
+  }
+  onTap() { this.vy = -450; Audio.jump(); }
+  render() {
+    this.bg();
+    this.pipes.forEach(p => {
+      this.rect(p.x, 0, 50, p.y, '#34d399');
+      this.rect(p.x, p.y + p.gap, 50, this.H - p.y - p.gap, '#34d399');
+    });
+    this.circle(this.W * 0.3 + 13, this.y + 13, 14, '#fbbf24');
+    this.circle(this.W * 0.3 + 18, this.y + 9, 3, '#0a0e1a');
+    this.text(this.score, this.W / 2, 40, 28, '#fff');
+  }
+}
+
+/* ============================================================
+   4. BREAKOUT
+   ============================================================ */
+class BreakoutGame extends GameBase {
+  getAspectRatio() { return 4 / 3; }
+  getControls() { return 'drag-h'; }
+  reset() {
+    this.pw = 70; this.ph = 10;
+    this.px = this.W / 2 - this.pw / 2;
+    this.bx = this.W / 2; this.by = this.H * 0.6;
+    this.bdx = 180; this.bdy = -220;
+    this.br = 6;
+    this.bricks = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) {
+      this.bricks.push({ x: 10 + c * (this.W - 20) / 8, y: 30 + r * 18, w: (this.W - 20) / 8 - 3, h: 14 });
+    }
+    this.score = 0; this.lives = 3; this.setScore(0);
+  }
+  onResize() {
+    const pct = this.px / (this.W || 1);
+    if (this.bricks && this.bricks.length) return;
+  }
+  update(dt) {
+    this.bx += this.bdx * dt; this.by += this.bdy * dt;
+    if (this.bx - this.br < 0 || this.bx + this.br > this.W) this.bdx *= -1;
+    if (this.by - this.br < 0) this.bdy *= -1;
+    if (this.by + this.br > this.H - this.ph - 20 &&
+        this.by + this.br > this.H - this.ph - 20 && this.by < this.H - 20 &&
+        this.bx > this.px && this.bx < this.px + this.pw) {
+      this.bdy = -Math.abs(this.bdy); Audio.tap();
+    }
+    if (this.by - this.br > this.H) {
+      this.lives--; Audio.hit();
+      if (this.lives <= 0) return this.gameOver(this.score);
+      this.bx = this.W / 2; this.by = this.H * 0.6;
+      this.bdx = 180 * (Math.random() > 0.5 ? 1 : -1);
+      this.bdy = -220;
+    }
+    for (let i = this.bricks.length - 1; i >= 0; i--) {
+      const b = this.bricks[i];
+      if (this.bx + this.br > b.x && this.bx - this.br < b.x + b.w &&
+          this.by + this.br > b.y && this.by - this.br < b.y + b.h) {
+        this.bricks.splice(i, 1);
+        this.bdy *= -1;
+        this.score++; this.setScore(this.score);
+        Audio.score();
+        break;
+      }
+    }
+    if (this.bricks.length === 0) return this.gameOver(this.score);
+  }
+  onDrag(x) { this.px = NanoGames.clamp(x * this.W - this.pw / 2, 0, this.W - this.pw); }
+  render() {
+    this.bg();
+    this.bricks.forEach(b => this.rrect(b.x, b.y, b.w, b.h, 3, '#fb923c'));
+    this.rrect(this.px, this.H - 20, this.pw, this.ph, 5, '#22d3ee');
+    this.circle(this.bx, this.by, this.br, '#fff');
+    this.text('♥ ' + this.lives, 12, 16, 14, '#f87171', 'left');
+    this.text(this.score, this.W - 12, 16, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   5. SHOOTER
+   ============================================================ */
+class ShooterGame extends GameBase {
+  getAspectRatio() { return 9 / 16; }
+  getControls() { return 'drag-h'; }
+  reset() {
+    this.px = this.W / 2; this.py = this.H - 40;
+    this.bullets = []; this.enemies = []; this.timer = 1; this.fireTimer = 0;
+    this.score = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.fireTimer -= dt;
+    if (this.fireTimer <= 0) {
+      this.bullets.push({ x: this.px, y: this.py - 15, vy: -400 });
+      this.fireTimer = 0.18;
+      Audio.tap();
+    }
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.enemies.push({ x: NanoGames.rand(20, this.W - 20), y: -20, r: 12 });
+      this.timer = 0.6;
+    }
+    this.bullets.forEach(b => b.y += b.vy * dt);
+    this.bullets = this.bullets.filter(b => b.y > -10);
+    this.enemies.forEach(e => e.y += 120 * dt);
+    this.enemies = this.enemies.filter(e => {
+      if (e.y > this.H + 20) return false;
+      if (Math.abs(e.x - this.px) < 15 && Math.abs(e.y - this.py) < 15) {
+        Audio.hit(); this.gameOver(this.score); return false;
+      }
+      for (let i = this.bullets.length - 1; i >= 0; i--) {
+        const b = this.bullets[i];
+        if (Math.hypot(b.x - e.x, b.y - e.y) < e.r + 3) {
+          this.bullets.splice(i, 1);
+          this.score++; this.setScore(this.score);
+          Audio.score();
+          return false;
+        }
+      }
+      return true;
+    });
+  }
+  onDrag(x) { this.px = NanoGames.clamp(x * this.W, 16, this.W - 16); }
+  render() {
+    this.bg();
+    this.enemies.forEach(e => this.circle(e.x, e.y, e.r, '#f87171'));
+    this.bullets.forEach(b => this.rect(b.x - 2, b.y, 4, 10, '#22d3ee'));
+    this.rrect(this.px - 14, this.py - 8, 28, 20, 4, '#22d3ee');
+    this.rrect(this.px - 4, this.py - 16, 8, 10, 2, '#22d3ee');
+    this.text(this.score, this.W / 2, 24, 20, '#fff');
+  }
+}
+
+/* ============================================================
+   6. TETRIS
+   ============================================================ */
+class TetrisGame extends GameBase {
+  getAspectRatio() { return 10 / 16; }
+  getControls() { return 'dpad-ab'; }
+  reset() {
+    this.COLS = 10; this.ROWS = 16;
+    this.grid = Array.from({length: this.ROWS}, () => Array(this.COLS).fill(0));
+    this.shapes = [
+      [[1,1,1,1]],
+      [[1,1],[1,1]],
+      [[0,1,0],[1,1,1]],
+      [[1,0,0],[1,1,1]],
+      [[0,0,1],[1,1,1]],
+      [[0,1,1],[1,1,0]],
+      [[1,1,0],[0,1,1]]
+    ];
+    this.colors = ['#22d3ee','#fbbf24','#a78bfa','#f87171','#34d399','#fb923c','#60a5fa'];
+    this._newPiece();
+    this.score = 0; this.setScore(0);
+    this.dropTimer = 0; this.dropInterval = 0.6;
+  }
+  _newPiece() {
+    const i = NanoGames.rand(0, this.shapes.length - 1);
+    this.piece = { shape: this.shapes[i].map(r => r.slice()), color: this.colors[i], x: 3, y: 0 };
+    if (this._collide(0, 0, this.piece.shape)) this._die();
+  }
+  _collide(dx, dy, shape) {
+    for (let y = 0; y < shape.length; y++) for (let x = 0; x < shape[y].length; x++) {
+      if (!shape[y][x]) continue;
+      const nx = this.piece.x + x + dx, ny = this.piece.y + y + dy;
+      if (nx < 0 || nx >= this.COLS || ny >= this.ROWS) return true;
+      if (ny >= 0 && this.grid[ny][nx]) return true;
+    }
+    return false;
+  }
+  _rotate() {
+    const s = this.piece.shape;
+    const r = s[0].map((_, i) => s.map(row => row[i]).reverse());
+    if (!this._collide(0, 0, r)) this.piece.shape = r;
+  }
+  _lock() {
+    for (let y = 0; y < this.piece.shape.length; y++) for (let x = 0; x < this.piece.shape[y].length; x++) {
+      if (this.piece.shape[y][x]) this.grid[this.piece.y + y][this.piece.x + x] = this.piece.color;
+    }
+    let lines = 0;
+    for (let y = this.ROWS - 1; y >= 0; y--) {
+      if (this.grid[y].every(c => c)) { this.grid.splice(y, 1); this.grid.unshift(Array(this.COLS).fill(0)); lines++; y++; }
+    }
+    if (lines > 0) {
+      this.score += lines;
+      this.setScore(this.score);
+      Audio.score();
+      this.dropInterval = Math.max(0.15, 0.6 - this.score * 0.01);
+    }
+    this._newPiece();
+  }
+  _die() { Audio.hit(); this.gameOver(this.score); }
+  update(dt) {
+    if (this.over) return;
+    this.dropTimer += dt;
+    if (this.dropTimer > this.dropInterval) {
+      this.dropTimer = 0;
+      if (this._collide(0, 1, this.piece.shape)) this._lock();
+      else this.piece.y++;
+    }
+  }
+  onInput(a, st) {
+    if (st !== 'press' || this.over) return;
+    if (a === 'left' && !this._collide(-1, 0, this.piece.shape)) this.piece.x--;
+    else if (a === 'right' && !this._collide(1, 0, this.piece.shape)) this.piece.x++;
+    else if (a === 'down' && !this._collide(0, 1, this.piece.shape)) this.piece.y++;
+    else if (a === 'a') this._rotate();
+    else if (a === 'b') {
+      while (!this._collide(0, 1, this.piece.shape)) this.piece.y++;
+      this._lock();
+    }
+  }
+  render() {
+    this.bg();
+    const cs = Math.min(this.W / this.COLS, this.H / this.ROWS);
+    const ox = (this.W - cs * this.COLS) / 2, oy = (this.H - cs * this.ROWS) / 2;
+    for (let y = 0; y < this.ROWS; y++) for (let x = 0; x < this.COLS; x++) {
+      if (this.grid[y][x]) this.rrect(ox + x * cs + 1, oy + y * cs + 1, cs - 2, cs - 2, 2, this.grid[y][x]);
+    }
+    for (let y = 0; y < this.piece.shape.length; y++) for (let x = 0; x < this.piece.shape[y].length; x++) {
+      if (this.piece.shape[y][x]) {
+        this.rrect(ox + (this.piece.x + x) * cs + 1, oy + (this.piece.y + y) * cs + 1, cs - 2, cs - 2, 2, this.piece.color);
+      }
+    }
+    this.text(this.score, this.W / 2, 14, 14, '#22d3ee');
+  }
+}
+
+/* ============================================================
+   7. RACING
+   ============================================================ */
+class RacingGame extends GameBase {
+  getAspectRatio() { return 9 / 16; }
+  getControls() { return 'drag-h'; }
+  reset() {
+    this.px = this.W / 2; this.py = this.H - 60;
+    this.cars = []; this.timer = 1; this.score = 0; this.dist = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.cars.push({ x: NanoGames.rand(20, this.W - 20), y: -40 });
+      this.timer = Math.max(0.4, 0.9 - this.score * 0.01);
+    }
+    const speed = 200 + Math.min(200, this.score * 5);
+    this.cars.forEach(c => c.y += speed * dt);
+    this.cars = this.cars.filter(c => c.y < this.H + 40);
+    this.dist += dt * speed / 10;
+    this.score = Math.floor(this.dist);
+    this.setScore(this.score);
+    for (const c of this.cars) {
+      if (Math.abs(c.x - this.px) < 22 && Math.abs(c.y - this.py) < 30) {
+        Audio.hit(); return this.gameOver(this.score);
+      }
+    }
+  }
+  onDrag(x) { this.px = NanoGames.clamp(x * this.W, 20, this.W - 20); }
+  render() {
+    this.bg();
+    // road marks
+    for (let i = 0; i < 6; i++) this.rect(this.W / 2 - 2, ((i * 60) + (this.dist % 60)) % this.H - 60, 4, 30, '#22d3ee22');
+    this.cars.forEach(c => { this.rrect(c.x - 16, c.y - 24, 32, 48, 6, '#f87171'); });
+    this.rrect(this.px - 16, this.py - 24, 32, 48, 6, '#22d3ee');
+    this.text(this.score + 'm', this.W - 12, 20, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   8. TANK BATTLE
+   ============================================================ */
+class TankGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'dpad-fire'; }
+  reset() {
+    this.px = this.W / 2; this.py = this.H - 40;
+    this.angle = -Math.PI / 2;
+    this.bullets = []; this.enemies = []; this.timer = 1.2;
+    this.score = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.bullets.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; });
+    this.bullets = this.bullets.filter(b => b.x > -10 && b.x < this.W + 10 && b.y > -10 && b.y < this.H + 10);
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.enemies.push({ x: NanoGames.rand(30, this.W - 30), y: 30, cd: 1 });
+      this.timer = Math.max(1, 2 - this.score * 0.02);
+    }
+    this.enemies.forEach(e => { e.cd -= dt; });
+    this.enemies.forEach(e => {
+      if (e.cd <= 0) {
+        e.cd = 1.5;
+        const dx = this.px - e.x, dy = this.py - e.y, d = Math.hypot(dx, dy);
+        this.bullets.push({ x: e.x, y: e.y, vx: dx / d * 180, vy: dy / d * 180, enemy: true });
+      }
+    });
+    for (let i = this.bullets.length - 1; i >= 0; i--) {
+      const b = this.bullets[i];
+      if (b.enemy) {
+        if (Math.hypot(b.x - this.px, b.y - this.py) < 16) { Audio.hit(); return this.gameOver(this.score); }
+      } else {
+        for (let j = this.enemies.length - 1; j >= 0; j--) {
+          const e = this.enemies[j];
+          if (Math.hypot(b.x - e.x, b.y - e.y) < 16) {
+            this.bullets.splice(i, 1);
+            this.enemies.splice(j, 1);
+            this.score++; this.setScore(this.score);
+            Audio.score();
+            break;
+          }
+        }
+      }
+    }
+  }
+  onInput(a, st) {
+    if (st !== 'press') return;
+    const sp = 15;
+    if (a === 'up') this.py -= sp;
+    if (a === 'down') this.py += sp;
+    if (a === 'left') this.px -= sp;
+    if (a === 'right') this.px += sp;
+    this.px = NanoGames.clamp(this.px, 20, this.W - 20);
+    this.py = NanoGames.clamp(this.py, 20, this.H - 20);
+    if (a === 'fire') {
+      this.bullets.push({ x: this.px, y: this.py, vx: 0, vy: -350 });
+      Audio.tap();
+    }
+  }
+  render() {
+    this.bg();
+    this.bullets.forEach(b => this.circle(b.x, b.y, 3, b.enemy ? '#f87171' : '#22d3ee'));
+    this.enemies.forEach(e => this.rrect(e.x - 12, e.y - 12, 24, 24, 4, '#f87171'));
+    this.rrect(this.px - 14, this.py - 14, 28, 28, 4, '#22d3ee');
+    this.rect(this.px - 2, this.py - 20, 4, 8, '#22d3ee');
+    this.text(this.score, this.W / 2, 20, 16, '#fff');
+  }
+}
+
+/* ============================================================
+   9. CATCH BALL
+   ============================================================ */
+class CatchGame extends GameBase {
+  getAspectRatio() { return 4 / 3; }
+  getControls() { return 'drag-h'; }
+  reset() {
+    this.px = this.W / 2; this.bw = 60; this.py = this.H - 20;
+    this.balls = []; this.timer = 0.6; this.score = 0; this.lives = 3; this.setScore(0);
+  }
+  update(dt) {
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.balls.push({ x: NanoGames.rand(10, this.W - 10), y: -10 });
+      this.timer = Math.max(0.3, 0.8 - this.score * 0.01);
+    }
+    this.balls.forEach(b => b.y += 160 * dt);
+    this.balls = this.balls.filter(b => {
+      if (b.y > this.py - 10 && b.y < this.py + 10 && Math.abs(b.x - this.px) < this.bw / 2) {
+        this.score++; this.setScore(this.score);
+        Audio.eat();
+        return false;
+      }
+      if (b.y > this.H) {
+        this.lives--; Audio.hit();
+        if (this.lives <= 0) { this.gameOver(this.score); return false; }
+        return false;
+      }
+      return true;
+    });
+  }
+  onDrag(x) { this.px = NanoGames.clamp(x * this.W, this.bw / 2, this.W - this.bw / 2); }
+  render() {
+    this.bg();
+    this.balls.forEach(b => this.circle(b.x, b.y, 8, '#fbbf24'));
+    this.rrect(this.px - this.bw / 2, this.py - 8, this.bw, 16, 6, '#22d3ee');
+    this.text('♥ ' + this.lives, 12, 16, 12, '#f87171', 'left');
+    this.text(this.score, this.W - 12, 16, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   10. PING PONG
+   ============================================================ */
+class PongGame extends GameBase {
+  getAspectRatio() { return 4 / 3; }
+  getControls() { return 'drag-y'; }
+  reset() {
+    this.ph = 50; this.pw = 8;
+    this.px = 12; this.py = this.H / 2 - this.ph / 2;
+    this.ax = this.W - 20; this.ay = this.H / 2 - this.ph / 2;
+    this.bx = this.W / 2; this.by = this.H / 2;
+    this.bdx = 220 * (Math.random() > 0.5 ? 1 : -1); this.bdy = NanoGames.rand(-150, 150);
+    this.score = 0; this.aiScore = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.bx += this.bdx * dt; this.by += this.bdy * dt;
+    if (this.by < 6 || this.by > this.H - 6) this.bdy *= -1;
+    // Player paddle
+    if (this.bx - 6 < this.px + this.pw && this.bx + 6 > this.px &&
+        this.by > this.py && this.by < this.py + this.ph && this.bdx < 0) {
+      this.bdx = Math.abs(this.bdx) * 1.05;
+      this.bdy += (this.by - (this.py + this.ph / 2)) * 3;
+      this.bdy = NanoGames.clamp(this.bdy, -300, 300);
+      Audio.tap();
+    }
+    // AI paddle
+    const target = this.by - this.ph / 2;
+    this.ay += (target - this.ay) * Math.min(1, dt * 5);
+    if (this.ay < 0) this.ay = 0; if (this.ay > this.H - this.ph) this.ay = this.H - this.ph;
+    if (this.bx + 6 > this.ax && this.bx - 6 < this.ax + this.pw &&
+        this.by > this.ay && this.by < this.ay + this.ph && this.bdx > 0) {
+      this.bdx = -Math.abs(this.bdx);
+      this.bdy += (this.by - (this.ay + this.ph / 2)) * 3;
+    }
+    if (this.bx < 0) { this.aiScore++; this._resetBall(1); }
+    if (this.bx > this.W) { this.score++; this.setScore(this.score); Audio.score(); this._resetBall(-1); }
+    if (this.score >= 5 || this.aiScore >= 5) {
+      setTimeout(() => this.gameOver(this.score), 100);
+    }
+  }
+  _resetBall(dir) {
+    this.bx = this.W / 2; this.by = this.H / 2;
+    this.bdx = 220 * dir; this.bdy = NanoGames.rand(-150, 150);
+  }
+  onDrag(x, y) { this.py = NanoGames.clamp(y * this.H - this.ph / 2, 0, this.H - this.ph); }
+  render() {
+    this.bg();
+    this.rect(this.W / 2 - 1, 0, 2, this.H, '#ffffff22');
+    this.rrect(this.px, this.py, this.pw, this.ph, 3, '#22d3ee');
+    this.rrect(this.ax, this.ay, this.pw, this.ph, 3, '#f87171');
+    this.circle(this.bx, this.by, 5, '#fff');
+    this.text(this.score + ' - ' + this.aiScore, this.W / 2, 20, 14, '#fff');
+  }
+}
+
+/* ============================================================
+   11. DOODLE JUMP
+   ============================================================ */
+class DoodleGame extends GameBase {
+  getAspectRatio() { return 9 / 16; }
+  getControls() { return 'drag-h'; }
+  reset() {
+    this.px = this.W / 2; this.py = this.H - 100;
+    this.vy = 0; this.platforms = [];
+    this.camY = 0; this.startY = this.py;
+    for (let i = 0; i < 8; i++) {
+      this.platforms.push({ x: NanoGames.rand(10, this.W - 70), y: this.H - i * 70 - 60, w: 60 });
+    }
+    this.score = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.vy += 1400 * dt;
+    this.py += this.vy * dt;
+    if (this.py > this.H) { Audio.hit(); return this.gameOver(this.score); }
+    // land on platform
+    if (this.vy > 0) {
+      for (const p of this.platforms) {
+        if (this.px + 12 > p.x && this.px - 12 < p.x + p.w &&
+            this.py > p.y && this.py < p.y + 10) {
+          this.vy = -650;
+          Audio.jump();
+          break;
+        }
+      }
+    }
+    // scroll up when near top
+    if (this.py < this.H * 0.4) {
+      const diff = this.H * 0.4 - this.py;
+      this.py = this.H * 0.4;
+      this.platforms.forEach(p => p.y += diff);
+      this.camY += diff;
+      const score = Math.floor(this.camY / 10);
+      if (score !== this.score) { this.score = score; this.setScore(score); }
+      if (this.platforms[0].y > this.H) {
+        this.platforms.shift();
+        this.platforms.push({ x: NanoGames.rand(10, this.W - 70), y: this.platforms[this.platforms.length - 1].y - NanoGames.rand(60, 90), w: 60 });
+      }
+    }
+  }
+  onDrag(x) { this.px = NanoGames.clamp(x * this.W, 12, this.W - 12); }
+  render() {
+    this.bg();
+    this.platforms.forEach(p => this.rrect(p.x, p.y, p.w, 10, 4, '#34d399'));
+    this.circle(this.px, this.py, 14, '#22d3ee');
+    this.circle(this.px - 4, this.py - 4, 2, '#0a0e1a');
+    this.circle(this.px + 4, this.py - 4, 2, '#0a0e1a');
+    this.text(this.score + 'm', this.W - 12, 20, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   12. BOMB DEFUSE
+   ============================================================ */
+class BombGame extends GameBase {
+  getAspectRatio() { return 4 / 3; }
+  getControls() { return 'none'; }
+  reset() {
+    this.score = 0; this.setScore(0);
+    this._newRound();
+  }
+  _newRound() {
+    const colors = ['#f87171', '#60a5fa', '#34d399', '#fbbf24', '#a78bfa', '#fb923c'];
+    const n = NanoGames.rand(3, 5);
+    this.wires = [];
+    const shuffled = [...colors].sort(() => Math.random() - 0.5);
+    for (let i = 0; i < n; i++) this.wires.push(shuffled[i]);
+    this.correct = NanoGames.rand(0, n - 1);
+    this.time = 4;
+    this.wireY = this.H * 0.55;
+  }
+  update(dt) {
+    this.time -= dt;
+    if (this.time <= 0) { Audio.hit(); return this.gameOver(this.score); }
+  }
+  onTap(nx, ny) {
+    if (ny < 0.5 || ny > 0.75) return;
+    const idx = Math.floor(nx * this.wires.length);
+    if (idx < 0 || idx >= this.wires.length) return;
+    if (idx === this.correct) {
+      this.score++; this.setScore(this.score); Audio.score();
+      this._newRound();
+    } else {
+      Audio.hit(); this.gameOver(this.score);
+    }
+  }
+  render() {
+    this.bg();
+    this.text('BOMB', this.W / 2, 30, 24, '#f87171');
+    this.text(this.time.toFixed(1) + 's', this.W / 2, 60, 18, '#fbbf24');
+    const wireW = this.W / this.wires.length;
+    this.wires.forEach((c, i) => {
+      const x = i * wireW + wireW / 2;
+      this.rect(x - 4, this.wireY, 8, this.H * 0.15, c);
+      this.rect(x - 8, this.wireY - 8, 16, 8, '#666');
+    });
+    this.text('Tap the correct wire', this.W / 2, this.H - 20, 12, '#7a87a8');
+    this.text(this.score, this.W - 12, 20, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   13. WHACK A MOLE
+   ============================================================ */
+class WhackGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'none'; }
+  reset() {
+    this.score = 0; this.setScore(0);
+    this.holes = [];
+    for (let i = 0; i < 9; i++) this.holes.push({ mole: false, timer: 0 });
+    this.spawnTimer = 0; this.timeLeft = 30;
+  }
+  update(dt) {
+    this.timeLeft -= dt;
+    if (this.timeLeft <= 0) { Audio.hit(); return this.gameOver(this.score); }
+    this.spawnTimer -= dt;
+    if (this.spawnTimer <= 0) {
+      this.spawnTimer = Math.max(0.35, 0.9 - this.score * 0.02);
+      const idx = NanoGames.rand(0, 8);
+      if (!this.holes[idx].mole) { this.holes[idx].mole = true; this.holes[idx].timer = 1.2; }
+    }
+    this.holes.forEach(h => { if (h.mole) { h.timer -= dt; if (h.timer <= 0) h.mole = false; } });
+  }
+  onTap(nx, ny) {
+    const cx = Math.floor(nx * 3), cy = Math.floor(ny * 3);
+    const idx = cy * 3 + cx;
+    if (idx < 0 || idx > 8) return;
+    if (this.holes[idx].mole) {
+      this.holes[idx].mole = false;
+      this.score++; this.setScore(this.score);
+      Audio.eat();
+    }
+  }
+  render() {
+    this.bg();
+    const cw = this.W / 3, ch = this.H / 3;
+    for (let i = 0; i < 9; i++) {
+      const cx = (i % 3) * cw, cy = Math.floor(i / 3) * ch;
+      this.rrect(cx + 6, cy + 6, cw - 12, ch - 12, 8, '#1a2238');
+      if (this.holes[i].mole) {
+        this.circle(cx + cw / 2, cy + ch / 2, Math.min(cw, ch) * 0.3, '#fbbf24');
+        this.circle(cx + cw / 2 - 8, cy + ch / 2 - 6, 3, '#0a0e1a');
+        this.circle(cx + cw / 2 + 8, cy + ch / 2 - 6, 3, '#0a0e1a');
+      }
+    }
+    this.text(this.timeLeft.toFixed(0) + 's', this.W / 2, 12, 12, '#f87171');
+    this.text(this.score, this.W - 12, 12, 14, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   14. SIMON SAYS
+   ============================================================ */
+class SimonGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'none'; }
+  reset() {
+    this.score = 0; this.setScore(0);
+    this.colors = ['#f87171', '#34d399', '#60a5fa', '#fbbf24'];
+    this.seq = []; this.userIdx = 0; this.state = 'idle';
+    this.highlight = -1; this.timer = 0;
+    this._nextLevel();
+  }
+  _nextLevel() {
+    this.seq.push(NanoGames.rand(0, 3));
+    this.userIdx = 0; this.state = 'show'; this.showIdx = 0; this.timer = 0.5;
+  }
+  update(dt) {
+    this.timer -= dt;
+    if (this.state === 'show') {
+      if (this.timer <= 0) {
+        this.highlight = -1;
+        if (this.showIdx >= this.seq.length) {
+          this.state = 'input'; this.userIdx = 0;
+        } else {
+          this.highlight = this.seq[this.showIdx++];
+          this.timer = 0.5;
+          Audio.tap();
+          setTimeout(() => { this.highlight = -1; }, 300);
+        }
+      }
+    }
+  }
+  onTap(nx, ny) {
+    if (this.state !== 'input') return;
+    let idx;
+    if (nx < 0.5 && ny < 0.5) idx = 0;
+    else if (nx >= 0.5 && ny < 0.5) idx = 1;
+    else if (nx < 0.5) idx = 2;
+    else idx = 3;
+    this.highlight = idx;
+    Audio.tap();
+    setTimeout(() => { this.highlight = -1; }, 200);
+    if (idx !== this.seq[this.userIdx]) {
+      Audio.hit();
+      return this.gameOver(this.score);
+    }
+    this.userIdx++;
+    if (this.userIdx >= this.seq.length) {
+      this.score++; this.setScore(this.score);
+      Audio.score();
+      setTimeout(() => { this._nextLevel(); }, 500);
+      this.state = 'wait';
+    }
+  }
+  render() {
+    this.bg();
+    const cx = this.W / 2, cy = this.H / 2, r = Math.min(this.W, this.H) * 0.4;
+    const quads = [[cx-r, cy-r, r, r], [cx, cy-r, r, r], [cx-r, cy, r, r], [cx, cy, r, r]];
+    quads.forEach((q, i) => {
+      this.ctx.fillStyle = this.highlight === i ? '#ffffff' : this.colors[i];
+      this.ctx.globalAlpha = this.highlight === i ? 1 : 0.5;
+      this.ctx.fillRect(q[0], q[1], q[2], q[3]);
+    });
+    this.ctx.globalAlpha = 1;
+    this.text(this.score, this.W / 2, 20, 16, '#fff');
+    if (this.state === 'show') this.text('Watch...', this.W / 2, this.H - 20, 12, '#7a87a8');
+    if (this.state === 'input') this.text('Your turn!', this.W / 2, this.H - 20, 12, '#22d3ee');
+  }
+}
+
+/* ============================================================
+   15. MEMORY CARD
+   ============================================================ */
+class MemoryGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'none'; }
+  reset() {
+    const emojis = ['🍎','🍌','🍇','🍓','🍒','🍊','🍋','🍑'];
+    const pairs = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+    this.cards = pairs.map(e => ({ emoji: e, flipped: false, matched: false }));
+    this.flipped = [];
+    this.moves = 0; this.state = 'idle'; this.setScore(0);
+    this.locked = false;
+  }
+  update(dt) {}
+  onTap(nx, ny) {
+    if (this.locked) return;
+    const col = Math.floor(nx * 4), row = Math.floor(ny * 4);
+    if (col < 0 || col > 3 || row < 0 || row > 3) return;
+    const idx = row * 4 + col;
+    const c = this.cards[idx];
+    if (c.flipped || c.matched) return;
+    c.flipped = true;
+    this.flipped.push(idx);
+    Audio.tap();
+    if (this.flipped.length === 2) {
+      this.moves++;
+      this.setScore(this.moves);
+      this.locked = true;
+      setTimeout(() => {
+        const [a, b] = this.flipped;
+        if (this.cards[a].emoji === this.cards[b].emoji) {
+          this.cards[a].matched = true; this.cards[b].matched = true;
+          Audio.score();
+        } else {
+          this.cards[a].flipped = false; this.cards[b].flipped = false;
+          Audio.hit();
+        }
+        this.flipped = []; this.locked = false;
+        if (this.cards.every(c => c.matched)) this.gameOver(this.moves);
+      }, 700);
+    }
+  }
+  render() {
+    this.bg();
+    const cs = Math.min(this.W, this.H) / 4;
+    const ox = (this.W - cs * 4) / 2, oy = (this.H - cs * 4) / 2;
+    this.cards.forEach((c, i) => {
+      const x = ox + (i % 4) * cs + 3, y = oy + Math.floor(i / 4) * cs + 3;
+      if (c.matched) this.rrect(x, y, cs - 6, cs - 6, 6, '#34d39922');
+      else if (c.flipped) this.rrect(x, y, cs - 6, cs - 6, 6, '#22d3ee');
+      else this.rrect(x, y, cs - 6, cs - 6, 6, '#1a2238');
+      this.text(c.flipped || c.matched ? c.emoji : '?', x + (cs - 6) / 2, y + (cs - 6) / 2, cs * 0.5, '#fff');
+    });
+    this.text('Moves: ' + this.moves, this.W - 12, 14, 12, '#22d3ee', 'right');
+  }
+}
+
+/* ============================================================
+   16. ASTEROID
+   ============================================================ */
+class AsteroidGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'dpad-fire'; }
+  reset() {
+    this.px = this.W / 2; this.py = this.H / 2;
+    this.bullets = []; this.rocks = []; this.timer = 1;
+    this.score = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.timer = Math.max(0.4, 1 - this.score * 0.02);
+      const side = NanoGames.rand(0, 3);
+      let x, y;
+      if (side === 0) { x = NanoGames.rand(0, this.W); y = -20; }
+      else if (side === 1) { x = this.W + 20; y = NanoGames.rand(0, this.H); }
+      else if (side === 2) { x = NanoGames.rand(0, this.W); y = this.H + 20; }
+      else { x = -20; y = NanoGames.rand(0, this.H); }
+      const dx = this.px - x, dy = this.py - y, d = Math.hypot(dx, dy);
+      this.rocks.push({ x, y, vx: dx / d * 80, vy: dy / d * 80, r: 14 });
+    }
+    this.bullets.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; });
+    this.bullets = this.bullets.filter(b => b.x > -10 && b.x < this.W + 10 && b.y > -10 && b.y < this.H + 10);
+    this.rocks.forEach(r => { r.x += r.vx * dt; r.y += r.vy * dt; });
+    for (let i = this.rocks.length - 1; i >= 0; i--) {
+      const r = this.rocks[i];
+      if (Math.hypot(r.x - this.px, r.y - this.py) < r.r + 10) {
+        Audio.hit();
+        return this.gameOver(this.score);
+      }
+      for (let j = this.bullets.length - 1; j >= 0; j--) {
+        const b = this.bullets[j];
+        if (Math.hypot(b.x - r.x, b.y - r.y) < r.r) {
+          this.bullets.splice(j, 1);
+          this.rocks.splice(i, 1);
+          this.score++; this.setScore(this.score);
+          Audio.score();
+          break;
+        }
+      }
+    }
+    this.rocks = this.rocks.filter(r => r.x > -50 && r.x < this.W + 50 && r.y > -50 && r.y < this.H + 50);
+  }
+  onInput(a, st) {
+    if (st !== 'press') return;
+    const sp = 20;
+    if (a === 'up') this.py -= sp;
+    if (a === 'down') this.py += sp;
+    if (a === 'left') this.px -= sp;
+    if (a === 'right') this.px += sp;
+    this.px = NanoGames.clamp(this.px, 10, this.W - 10);
+    this.py = NanoGames.clamp(this.py, 10, this.H - 10);
+    if (a === 'fire') {
+      // Fire toward nearest rock or up
+      let tgt = this.rocks[0];
+      if (!tgt) return;
+      const dx = tgt.x - this.px, dy = tgt.y - this.py, d = Math.hypot(dx, dy);
+      this.bullets.push({ x: this.px, y: this.py, vx: dx / d * 400, vy: dy / d * 400 });
+      Audio.tap();
+    }
+  }
+  render() {
+    this.bg();
+    this.rocks.forEach(r => this.circle(r.x, r.y, r.r, '#94a3b8'));
+    this.bullets.forEach(b => this.circle(b.x, b.y, 3, '#22d3ee'));
+    this.circle(this.px, this.py, 10, '#22d3ee');
+    this.text(this.score, this.W - 12, 14, 14, '#fff', 'right');
+  }
+}
+
+/* ============================================================
+   17. FROGGER
+   ============================================================ */
+class FroggerGame extends GameBase {
+  getAspectRatio() { return 9 / 16; }
+  getControls() { return 'dpad'; }
+  reset() {
+    this.COLS = 9;
+    this.row = this.COLS - 1; this.col = 4;
+    this.lanes = [];
+    for (let i = 0; i < this.COLS - 1; i++) {
+      this.lanes.push({
+        cars: [],
+        speed: NanoGames.rand(-120, 120) || 100,
+        timer: Math.random()
+      });
+    }
+    this.score = 0; this.setScore(0);
+    this._cellSize = 0;
+    this._calc();
+  }
+  _calc() {
+    this._cellSize = Math.min(this.W / this.COLS, this.H / this.COLS);
+    this._ox = (this.W - this._cellSize * this.COLS) / 2;
+    this._oy = (this.H - this._cellSize * this.COLS) / 2;
+  }
+  onResize() { this._calc(); }
+  update(dt) {
+    this.lanes.forEach((lane, i) => {
+      lane.timer -= dt;
+      if (lane.timer <= 0) {
+        lane.timer = Math.max(0.6, 1.5 - this.score * 0.05);
+        lane.cars.push({ x: lane.speed > 0 ? -50 : this.W + 50 });
+      }
+      lane.cars.forEach(c => c.x += lane.speed * dt);
+      lane.cars = lane.cars.filter(c => c.x > -80 && c.x < this.W + 80);
+      // collision
+      const px = this._ox + this.col * this._cellSize + this._cellSize / 2;
+      const py = this._oy + this.row * this._cellSize + this._cellSize / 2;
+      for (const c of lane.cars) {
+        if (Math.abs(c.x - px) < 25 && Math.abs(this._oy + i * this._cellSize + this._cellSize / 2 - py) < 12) {
+          Audio.hit();
+          return this.gameOver(this.score);
+        }
+      }
+    });
+  }
+  onInput(a, st) {
+    if (st !== 'press') return;
+    if (a === 'up') this.row--;
+    if (a === 'down') this.row++;
+    if (a === 'left') this.col--;
+    if (a === 'right') this.col++;
+    this.col = NanoGames.clamp(this.col, 0, this.COLS - 1);
+    this.row = NanoGames.clamp(this.row, 0, this.COLS - 1);
+    Audio.tap();
+    if (this.row === 0) {
+      this.score++; this.setScore(this.score); Audio.score();
+      this.row = this.COLS - 1; this.col = 4;
+    }
+  }
+  render() {
+    this.bg();
+    const cs = this._cellSize, ox = this._ox, oy = this._oy;
+    for (let r = 0; r < this.COLS; r++) {
+      this.rect(ox, oy + r * cs, cs * this.COLS, cs - 1, r === 0 ? '#34d39944' : '#1a2238');
+    }
+    this.lanes.forEach((lane, i) => {
+      const y = oy + i * cs + cs / 2;
+      lane.cars.forEach(c => this.rrect(c.x - 25, y - 10, 50, 20, 4, '#f87171'));
+    });
+    this.circle(ox + this.col * cs + cs / 2, oy + this.row * cs + cs / 2, cs * 0.35, '#22d3ee');
+    this.text(this.score, this.W - 12, 14, 14, '#fff', 'right');
+  }
+}
+
+/* ============================================================
+   18. DODGE BALL
+   ============================================================ */
+class DodgeGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'dpad'; }
+  reset() {
+    this.px = this.W / 2; this.py = this.H / 2;
+    this.balls = []; this.timer = 0.6;
+    this.score = 0; this.time = 0; this.setScore(0);
+  }
+  update(dt) {
+    this.time += dt;
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.timer = Math.max(0.2, 0.6 - this.time * 0.005);
+      const edge = NanoGames.rand(0, 3);
+      let x, y;
+      if (edge === 0) { x = NanoGames.rand(0, this.W); y = -10; }
+      else if (edge === 1) { x = this.W + 10; y = NanoGames.rand(0, this.H); }
+      else if (edge === 2) { x = NanoGames.rand(0, this.W); y = this.H + 10; }
+      else { x = -10; y = NanoGames.rand(0, this.H); }
+      const dx = this.px - x, dy = this.py - y, d = Math.hypot(dx, dy);
+      const sp = 100 + this.time * 5;
+      this.balls.push({ x, y, vx: dx / d * sp, vy: dy / d * sp });
+    }
+    this.balls.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; });
+    for (const b of this.balls) {
+      if (Math.hypot(b.x - this.px, b.y - this.py) < 18) {
+        Audio.hit();
+        return this.gameOver(this.score);
+      }
+    }
+    this.balls = this.balls.filter(b => b.x > -30 && b.x < this.W + 30 && b.y > -30 && b.y < this.H + 30);
+    const s = Math.floor(this.time);
+    if (s !== this.score) { this.score = s; this.setScore(s); }
+  }
+  onInput(a, st) {
+    if (st !== 'press') return;
+    const sp = 18;
+    if (a === 'up') this.py -= sp;
+    if (a === 'down') this.py += sp;
+    if (a === 'left') this.px -= sp;
+    if (a === 'right') this.px += sp;
+    this.px = NanoGames.clamp(this.px, 15, this.W - 15);
+    this.py = NanoGames.clamp(this.py, 15, this.H - 15);
+  }
+  render() {
+    this.bg();
+    this.balls.forEach(b => this.circle(b.x, b.y, 8, '#f87171'));
+    this.circle(this.px, this.py, 12, '#22d3ee');
+    this.text(this.score + 's', this.W - 12, 14, 14, '#fff', 'right');
+  }
+}
+
+/* ============================================================
+   19. FRUIT NINJA
+   ============================================================ */
+class FruitGame extends GameBase {
+  getAspectRatio() { return 9 / 16; }
+  getControls() { return 'swipe'; }
+  reset() {
+    this.fruits = []; this.timer = 1; this.score = 0; this.setScore(0);
+    this.slices = [];
+  }
+  update(dt) {
+    this.timer -= dt;
+    if (this.timer <= 0) {
+      this.timer = Math.max(0.4, 1 - this.score * 0.01);
+      this.fruits.push({
+        x: NanoGames.rand(40, this.W - 40),
+        y: this.H + 20,
+        vx: NanoGames.rand(-40, 40),
+        vy: -500 - Math.random() * 100,
+        emoji: ['🍎','🍌','🍇','🍓','🍒','🍊'][NanoGames.rand(0, 5)]
+      });
+    }
+    this.fruits.forEach(f => { f.vy += 900 * dt; f.x += f.vx * dt; f.y += f.vy * dt; });
+    this.fruits = this.fruits.filter(f => f.y < this.H + 40);
+    this.slices.forEach(s => s.life -= dt);
+    this.slices = this.slices.filter(s => s.life > 0);
+  }
+  onInput(a, st) {
+    if (st !== 'press') return;
+    // Swipe direction — slice all fruits in that direction quadrant
+    for (let i = this.fruits.length - 1; i >= 0; i--) {
+      const f = this.fruits[i];
+      if (f.y > 0 && f.y < this.H) {
+        this.slices.push({ x: f.x, y: f.y, life: 0.3 });
+        this.fruits.splice(i, 1);
+        this.score++; this.setScore(this.score);
+        Audio.score();
+      }
+    }
+  }
+  render() {
+    this.bg();
+    this.fruits.forEach(f => {
+      this.ctx.font = '30px system-ui';
+      this.ctx.textAlign = 'center';
+      this.ctx.textBaseline = 'middle';
+      this.ctx.fillText(f.emoji, f.x, f.y);
+    });
+    this.slices.forEach(s => this.circle(s.x, s.y, 20 * s.life / 0.3, '#22d3ee88'));
+    this.text(this.score, this.W - 12, 14, 14, '#fff', 'right');
+    if (this.fruits.length === 0) this.text('Swipe to slice!', this.W / 2, this.H - 30, 12, '#7a87a8');
+  }
+}
+
+/* ============================================================
+   20. TREASURE HUNTER
+   ============================================================ */
+class TreasureGame extends GameBase {
+  getAspectRatio() { return 1; }
+  getControls() { return 'dpad'; }
+  reset() {
+    this.GRID = 10;
+    this.px = 0; this.py = 0;
+    this.treasures = [];
+    this.score = 0; this.setScore(0);
+    this._spawnTreasure();
+    this._calc();
+  }
+  _calc() {
+    const s = Math.min(this.W, this.H);
+    this.cs = s / this.GRID;
+    this.ox = (this.W - s) / 2;
+    this.oy = (this.H - s) / 2;
+  }
+  onResize() { this._calc(); }
+  _spawnTreasure() {
+    for (let i = 0; i < 100; i++) {
+      const x = NanoGames.rand(0, this.GRID - 1), y = NanoGames.rand(0, this.GRID - 1);
+      if (x === this.px && y === this.py) continue;
+      if (this.treasures.some(t => t.x === x && t.y === y)) continue;
+      this.treasures.push({ x, y });
+      return;
+    }
+  }
+  update(dt) {}
+  onInput(a, st) {
+    if (st !== 'press') return;
+    if (a === 'up') this.py--;
+    if (a === 'down') this.py++;
+    if (a === 'left') this.px--;
+    if (a === 'right') this.px++;
+    this.px = NanoGames.clamp(this.px, 0, this.GRID - 1);
+    this.py = NanoGames.clamp(this.py, 0, this.GRID - 1);
+    Audio.tap();
+    const idx = this.treasures.findIndex(t => t.x === this.px && t.y === this.py);
+    if (idx >= 0) {
+      this.treasures.splice(idx, 1);
+      this.score++; this.setScore(this.score);
+      Audio.eat();
+      this._spawnTreasure();
+    }
+  }
+  render() {
+    this.bg();
+    const { cs, ox, oy, GRID } = this;
+    this.rect(ox, oy, cs * GRID, cs * GRID, '#0b0f1c');
+    for (let i = 1; i < GRID; i++) {
+      this.rect(ox + i * cs, oy, 1, cs * GRID, '#ffffff08');
+      this.rect(ox, oy + i * cs, cs * GRID, 1, '#ffffff08');
+    }
+    this.treasures.forEach(t => this.text('💎', ox + t.x * cs + cs / 2, oy + t.y * cs + cs / 2, cs * 0.7, '#fbbf24'));
+    this.circle(ox + this.px * cs + cs / 2, oy + this.py * cs + cs / 2, cs * 0.35, '#22d3ee');
+    this.text(this.score, this.W - 12, 14, 14, '#fff', 'right');
+  }
+}
+
+/* ============================================================
+   REGISTRY (20 games)
+   ============================================================ */
+const REG = [
+  { id:'dino',     name:'Dino Run',      desc:'Lompati kaktus',        icon:'🦖', ach:[5,15,30],    factory: c => new DinoGame(c) },
+  { id:'flappy',   name:'Flappy Bird',   desc:'Terbang lewati pipa',   icon:'🐦', ach:[3,10,20],    factory: c => new FlappyGame(c) },
+  { id:'snake',    name:'Snake',         desc:'Makan apel',            icon:'🐍', ach:[5,15,25],    factory: c => new SnakeGame(c) },
+  { id:'breakout', name:'Breakout',      desc:'Hancurkan bata',        icon:'🧱', ach:[8,16,24],    factory: c => new BreakoutGame(c) },
+  { id:'shooter',  name:'Shooter',       desc:'Tembak musuh',          icon:'🚀', ach:[5,15,30],    factory: c => new ShooterGame(c) },
+  { id:'tetris',   name:'Tetris',        desc:'Susun blok',            icon:'🧩', ach:[10,25,50],   factory: c => new TetrisGame(c) },
+  { id:'racing',   name:'Racing',        desc:'Hindari mobil',         icon:'🏎️', ach:[10,25,50],  factory: c => new RacingGame(c) },
+  { id:'tank',     name:'Tank Battle',   desc:'Hancurkan tank',        icon:'🎯', ach:[5,15,30],    factory: c => new TankGame(c) },
+  { id:'catch',    name:'Catch Ball',    desc:'Tangkap bola',          icon:'🏀', ach:[10,25,50],   factory: c => new CatchGame(c) },
+  { id:'pingpong', name:'Ping Pong',     desc:'Pantulkan bola',        icon:'🏓', ach:[3,7,10],     factory: c => new PongGame(c) },
+  { id:'doodle',   name:'Doodle Jump',   desc:'Lompat ke atas',        icon:'🦘', ach:[20,50,100],  factory: c => new DoodleGame(c) },
+  { id:'bomb',     name:'Bomb Defuse',   desc:'Potong kabel',          icon:'💣', ach:[5,10,20],    factory: c => new BombGame(c) },
+  { id:'whack',    name:'Whack A Mole',  desc:'Pukul tikus',           icon:'🔨', ach:[20,40,60],   factory: c => new WhackGame(c) },
+  { id:'simon',    name:'Simon Says',    desc:'Ingat urutan',          icon:'🎨', ach:[5,15,30],    factory: c => new SimonGame(c) },
+  { id:'memory',   name:'Memory Card',   desc:'Cocokkan kartu',        icon:'🃏', ach:[20,15,10], inverse:true, factory: c => new MemoryGame(c) },
+  { id:'asteroid', name:'Asteroid',      desc:'Hancurkan asteroid',    icon:'☄️', ach:[30,60,100], factory: c => new AsteroidGame(c) },
+  { id:'frogger',  name:'Frogger',       desc:'Seberangi jalan',       icon:'🐸', ach:[3,6,10],     factory: c => new FroggerGame(c) },
+  { id:'dodge',    name:'Dodge Ball',    desc:'Hindari bola',          icon:'🎳', ach:[15,30,50],   factory: c => new DodgeGame(c) },
+  { id:'fruit',    name:'Fruit Ninja',   desc:'Tebas buah',            icon:'🍉', ach:[20,40,70],   factory: c => new FruitGame(c) },
+  { id:'treasure', name:'Treasure Hunter', desc:'Cari harta',          icon:'💎', ach:[10,20,35],   factory: c => new TreasureGame(c) }
+];
+REG.forEach(g => NanoGames.registerGame(g));
+
+/* ============================================================
+   UI
+   ============================================================ */
+const UI = (() => {
+  function showScreen(name) {
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    const el = document.getElementById('screen-' + name);
+    if (el) el.classList.add('active');
+  }
+  function renderMenu() {
     const grid = document.getElementById('game-grid');
     grid.innerHTML = '';
     NanoGames.games.forEach(game => {
       const card = document.createElement('button');
       card.className = 'game-card';
-      card.style.setProperty('--accent-game', game.color);
-      card.innerHTML = `
-        <div class="game-icon">${game.icon}</div>
-        <div class="game-name">${game.name}</div>
-        <div class="game-desc">${game.desc}</div>
-        ${game.status==='soon' ? '<span class="game-badge">Soon</span>' : ''}
-      `;
+      card.innerHTML = `<div class="game-icon">${game.icon}</div><div class="game-name">${game.name}</div><div class="game-desc">${game.desc}</div>`;
       card.addEventListener('click', () => Router.openGame(game));
       grid.appendChild(card);
     });
+    // user label
+    const user = Auth.getCurrent();
+    document.getElementById('user-label').textContent = user === 'guest' ? 'Guest' : (user || 'Guest');
     updateMenuStats();
   }
-  function updateMenuStats(){
+  function updateMenuStats() {
     const tg = NanoGames.games.length;
-    const ta = NanoGames.games.reduce((s,g) => s + Storage.getAchievementLevel(g.id), 0);
-    const ma = NanoGames.games.length * 3;
-    const el = document.getElementById('menu-stats');
-    if(el) el.textContent = `${tg} games · ${ta}/${ma} achievements`;
+    const ta = NanoGames.games.reduce((s, g) => s + Storage.getAchievementLevel(g.id), 0);
+    document.getElementById('menu-stats').textContent = `${tg} games · ${ta}/${tg * 3} achievements`;
   }
-  function renderAchievements(){
+  function renderAchievements() {
     const list = document.getElementById('achievements-list');
     list.innerHTML = '';
     NanoGames.games.forEach(game => {
       const level = Storage.getAchievementLevel(game.id);
       const best = Storage.getHighscore(game.id);
-      const thresholds = game.achievements;
-      const inverse = game.inverse === true;
-      let nextThreshold = level < thresholds.length ? thresholds[level] : null;
-      let progressPct = 100, progressLabel = 'Maxed out';
-      if(nextThreshold !== null){
+      const th = game.ach;
+      const inv = game.inverse;
+      let nextT = level < th.length ? th[level] : null;
+      let pct = 100, lbl = 'Maxed out';
+      if (nextT !== null) {
         let raw;
-        if(inverse){
-          const prev = level===0 ? Infinity : thresholds[level-1];
-          if(best===0) raw = 0;
-          else {
-            const totalRange = prev - nextThreshold;
-            const done = prev - best;
-            raw = Math.max(0, Math.min(1, done/totalRange));
-          }
-        } else raw = Math.min(1, best/nextThreshold);
-        progressPct = Math.round(raw*100);
-        progressLabel = inverse ? `Best ${best} · target ${nextThreshold}` : `Best ${best} / ${nextThreshold}`;
+        if (inv) {
+          const prev = level === 0 ? 999 : th[level - 1];
+          raw = best === 0 ? 0 : NanoGames.clamp((prev - best) / (prev - nextT), 0, 1);
+        } else raw = NanoGames.clamp(best / nextT, 0, 1);
+        pct = Math.round(raw * 100);
+        lbl = `Best ${best} / ${nextT}`;
       }
-      const pips = thresholds.map((_,i) => {
+      const pips = th.map((_, i) => {
         const on = i < level;
-        const cls = on ? (level===thresholds.length?'pip gold':'pip on') : 'pip';
+        const cls = on ? (level === th.length ? 'pip gold' : 'pip on') : 'pip';
         return `<div class="${cls}"></div>`;
       }).join('');
-      const levelLabel = level===thresholds.length ? `<span class="ach-level gold">MAX</span>` : `<span class="ach-level">Level ${level}/${thresholds.length}</span>`;
+      const lvl = level === th.length ? `<span class="ach-level gold">MAX</span>` : `<span class="ach-level">Lv ${level}/${th.length}</span>`;
       const card = document.createElement('div');
       card.className = 'ach-card';
       card.innerHTML = `
-        <div class="ach-header"><div class="ach-name"><span>${game.icon}</span>${game.name}</div>${levelLabel}</div>
+        <div class="ach-header"><div class="ach-name"><span>${game.icon}</span>${game.name}</div>${lvl}</div>
         <div class="ach-pips">${pips}</div>
-        <div class="ach-progress"><div class="ach-progress-fill" style="width:${progressPct}%"></div></div>
-        <div class="ach-progress-label"><span>${progressLabel}</span><span>${progressPct}%</span></div>
+        <div class="ach-progress"><div class="ach-progress-fill" style="width:${pct}%"></div></div>
+        <div class="ach-progress-label"><span>${lbl}</span><span>${pct}%</span></div>
       `;
       list.appendChild(card);
     });
   }
-  function closeModal(){ document.getElementById('modal-root').innerHTML = ''; }
-  function showModal({ title, body, actions }){
+  function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+  function showModal({ title, body, actions }) {
     const root = document.getElementById('modal-root');
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
-    const modal = document.createElement('div');
-    modal.className = 'modal';
-    modal.innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${body}</div><div class="modal-actions"></div>`;
-    const ae = modal.querySelector('.modal-actions');
+    const bd = document.createElement('div');
+    bd.className = 'modal-backdrop';
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = `<div class="modal-title">${title}</div><div class="modal-body">${body}</div><div class="modal-actions"></div>`;
+    const ae = m.querySelector('.modal-actions');
     actions.forEach(a => {
       const btn = document.createElement('button');
       btn.className = 'modal-btn' + (a.primary ? ' primary' : '');
       btn.textContent = a.label;
-      btn.addEventListener('click', () => { Audio.click(); if(a.onClick) a.onClick(); });
+      btn.addEventListener('click', () => { Audio.click(); if (a.onClick) a.onClick(); });
       ae.appendChild(btn);
     });
-    backdrop.appendChild(modal);
-    root.innerHTML = ''; root.appendChild(backdrop);
+    bd.appendChild(m); root.innerHTML = ''; root.appendChild(bd);
   }
-  function showPauseMenu(){
+  function showPauseMenu() {
     showModal({
-      title:'⏸ Paused', body:'Game sedang dijeda.',
-      actions:[
-        {label:'Resume', primary:true, onClick:() => Router.resumeGame()},
-        {label:'Restart', onClick:() => Router.restartGame()},
-        {label:'Back to Menu', onClick:() => Router.closeGame()}
+      title: '⏸ Paused', body: 'Game sedang dijeda.',
+      actions: [
+        { label: 'Resume', primary: true, onClick: () => Router.resumeGame() },
+        { label: 'Restart', onClick: () => Router.restartGame() },
+        { label: 'Back to Menu', onClick: () => Router.closeGame() }
       ]
     });
   }
-  function showGameOver(gameDef, score, best, isNewBest){
+  function showGameOver(gameDef, score, best, isNewBest) {
     const nb = isNewBest ? `<div class="new-best">🏆 New Best!</div>` : '';
     const sl = gameDef.inverse ? 'Moves' : 'Score';
-    const bl = gameDef.inverse ? 'Best (lower is better)' : 'Best';
     showModal({
-      title:'Game Over',
-      body:`${sl}<span class="big">${score}</span>${bl}: ${best}${nb}`,
-      actions:[
-        {label:'Play Again', primary:true, onClick:() => Router.restartGame()},
-        {label:'Back to Menu', onClick:() => Router.closeGame()}
+      title: 'Game Over',
+      body: `${sl}<span class="big">${score}</span>Best: ${best}${nb}`,
+      actions: [
+        { label: 'Play Again', primary: true, onClick: () => Router.restartGame() },
+        { label: 'Back to Menu', onClick: () => Router.closeGame() }
       ]
     });
   }
-  function showAchievement(gameDef, level, threshold){
-    const tiers = ['','Bronze','Silver','Gold'];
+  function showAchievement(gameDef, level, threshold) {
+    const tiers = ['', 'Bronze', 'Silver', 'Gold'];
     const tier = tiers[level] || 'Unlocked';
     const toast = document.createElement('div');
     toast.className = 'achievement-toast';
-    toast.innerHTML = `
-      <div class="ach-tier">🏆 ${tier} unlocked!</div>
-      <div class="ach-toast-name">${gameDef.icon} ${gameDef.name}</div>
-      <div class="ach-req">Reached ${threshold}</div>
-    `;
+    toast.innerHTML = `<div class="ach-tier">🏆 ${tier}</div><div class="ach-toast-name">${gameDef.icon} ${gameDef.name}</div><div class="ach-req">Reached ${threshold}</div>`;
     document.body.appendChild(toast);
     Audio.success();
-    if(navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate([80,40,80]);
+    if (navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate([80, 40, 80]);
     requestAnimationFrame(() => toast.classList.add('show'));
-    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3200);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
   }
-  function toast(msg){
+  function toast(msg) {
     const el = document.createElement('div');
     el.className = 'simple-toast';
     el.textContent = msg;
@@ -677,129 +1915,262 @@ const UI = (() => {
   return { showScreen, renderMenu, updateMenuStats, renderAchievements, closeModal, showModal, showPauseMenu, showGameOver, showAchievement, toast };
 })();
 
-/* ============ ROUTER ============ */
+/* ============================================================
+   ROUTER
+   ============================================================ */
 const Router = (() => {
-  let currentGame = null, currentGameDef = null;
-  function openGame(gameDef){
-    if(gameDef.status==='soon' || !gameDef.factory){ Audio.tap(); UI.toast(`${gameDef.name} — coming soon`); return; }
+  let cur = null, def = null;
+  function openGame(game) {
     Audio.unlock(); Audio.click();
     UI.showScreen('game');
-    currentGameDef = gameDef;
+    def = game;
     const canvas = document.getElementById('game-canvas');
-    const game = gameDef.factory(canvas);
-    currentGame = game;
-    const best = Storage.getHighscore(gameDef.id);
+    const g = game.factory(canvas);
+    cur = g;
+    const best = Storage.getHighscore(game.id);
     document.getElementById('hud-score').textContent = '0';
     document.getElementById('hud-best').textContent = best;
-    game.onScoreChange = (score) => {
-      document.getElementById('hud-score').textContent = score;
-      const cb = Storage.getHighscore(gameDef.id);
-      document.getElementById('hud-best').textContent = Math.max(cb, score);
-      checkAchievement(gameDef, score);
+    g.onScoreChange = s => {
+      document.getElementById('hud-score').textContent = s;
+      document.getElementById('hud-best').textContent = Math.max(Storage.getHighscore(game.id), s);
+      checkAch(game, s);
     };
-    game.onGameOver = (score) => {
-      const isNewBest = Storage.setHighscore(gameDef.id, score);
+    g.onGameOver = s => {
+      const nb = Storage.setHighscore(game.id, s);
       Audio.gameOver();
-      setTimeout(() => { UI.showGameOver(gameDef, score, Storage.getHighscore(gameDef.id), isNewBest); }, 400);
+      setTimeout(() => UI.showGameOver(game, s, Storage.getHighscore(game.id), nb), 400);
     };
-    setupControls(gameDef, game);
-    game.start();
+    setupControls(game, g);
+    g.start();
   }
-  function checkAchievement(gameDef, score){
-    const level = Storage.getAchievementLevel(gameDef.id);
-    const th = gameDef.achievements;
-    const inverse = gameDef.inverse === true;
-    let newLevel = level;
-    for(let i=0;i<th.length;i++){
-      const t = th[i];
-      if(inverse){ if(score<=t && level<i+1) newLevel = i+1; }
-      else { if(score>=t && level<i+1) newLevel = i+1; }
-    }
-    if(newLevel > level){
-      Storage.setAchievementLevel(gameDef.id, newLevel);
-      UI.showAchievement(gameDef, newLevel, th[newLevel-1]);
+  function checkAch(game, score) {
+    const lvl = Storage.getAchievementLevel(game.id);
+    let nl = lvl;
+    game.ach.forEach((t, i) => {
+      const hit = game.inverse ? score <= t : score >= t;
+      if (hit && lvl < i + 1) nl = Math.max(nl, i + 1);
+    });
+    if (nl > lvl) {
+      Storage.setAchievementLevel(game.id, nl);
+      UI.showAchievement(game, nl, game.ach[nl - 1]);
     }
   }
-  function setupControls(gameDef, game){
-    const controls = document.getElementById('game-controls');
-    controls.innerHTML = '';
-    const needsDpad = ['snake','tetris','frogger','treasure','dodge','asteroid','tank','shooter'].includes(gameDef.id);
-    if(needsDpad){
+  function setupControls(game, g) {
+    const c = document.getElementById('game-controls');
+    c.innerHTML = '';
+    const type = g.getControls();
+    const canvas = document.getElementById('game-canvas');
+
+    // D-pad
+    if (type === 'dpad' || type === 'dpad-fire' || type === 'dpad-ab') {
       const dpad = document.createElement('div');
       dpad.className = 'dpad';
       dpad.innerHTML = `
         <button class="dpad-btn dpad-up" data-dir="up">▲</button>
         <button class="dpad-btn dpad-left" data-dir="left">◀</button>
         <button class="dpad-btn dpad-right" data-dir="right">▶</button>
-        <button class="dpad-btn dpad-down" data-dir="down">▼</button>
-      `;
+        <button class="dpad-btn dpad-down" data-dir="down">▼</button>`;
       dpad.querySelectorAll('.dpad-btn').forEach(btn => {
-        const fire = (e) => {
+        const fire = e => {
           e.preventDefault(); Audio.tap();
-          if(navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate(8);
-          game.onInput(btn.dataset.dir, 'press');
+          if (navigator.vibrate && Storage.getSetting('vibration')) navigator.vibrate(8);
+          g.onInput(btn.dataset.dir, 'press');
         };
-        btn.addEventListener('touchstart', fire, {passive:false});
+        btn.addEventListener('touchstart', fire, { passive: false });
         btn.addEventListener('mousedown', fire);
       });
-      controls.appendChild(dpad);
+      c.appendChild(dpad);
+
+      if (type === 'dpad-fire') {
+        const fb = document.createElement('button');
+        fb.className = 'action-btn';
+        fb.textContent = '🔥';
+        const fire = e => { e.preventDefault(); g.onInput('fire', 'press'); };
+        fb.addEventListener('touchstart', fire, { passive: false });
+        fb.addEventListener('mousedown', fire);
+        c.appendChild(fb);
+      } else if (type === 'dpad-ab') {
+        const a = document.createElement('button');
+        a.className = 'action-btn';
+        a.textContent = '🔄';
+        const fa = e => { e.preventDefault(); g.onInput('a', 'press'); };
+        a.addEventListener('touchstart', fa, { passive: false });
+        a.addEventListener('mousedown', fa);
+        c.appendChild(a);
+
+        const b = document.createElement('button');
+        b.className = 'action-btn';
+        b.textContent = '⬇';
+        const fb = e => { e.preventDefault(); g.onInput('b', 'press'); };
+        b.addEventListener('touchstart', fb, { passive: false });
+        b.addEventListener('mousedown', fb);
+        c.appendChild(b);
+      }
+    } else if (type === 'tap') {
+      c.innerHTML = '<div class="control-hint">Tap the canvas to play</div>';
+    } else if (type === 'drag-h') {
+      c.innerHTML = '<div class="control-hint">Drag horizontally on the canvas</div>';
+    } else if (type === 'drag-y') {
+      c.innerHTML = '<div class="control-hint">Drag vertically on the canvas</div>';
+    } else if (type === 'swipe') {
+      c.innerHTML = '<div class="control-hint">Swipe on the canvas</div>';
     }
-    Input.swipe(document.getElementById('game-canvas'), dir => game.onInput(dir, 'press'));
-    Input.keyboard(action => { if(action==='pause') pauseGame(); else game.onInput(action, 'press'); });
+
+    // Canvas interactions
+    Input.tap(canvas, (nx, ny) => {
+      if (g.onTap) g.onTap(nx, ny);
+      if (type === 'tap') { /* handled by game's own onTap */ }
+    });
+    Input.drag(canvas, (nx, ny, phase) => {
+      if (g.onDrag) g.onDrag(nx, ny, phase);
+    });
+    Input.swipe(canvas, dir => {
+      if (type === 'swipe' || g.onInput) g.onInput(dir, 'press');
+    });
+    Input.keyboard(a => {
+      if (a === 'pause') pause();
+      else if (g.onInput) g.onInput(a, 'press');
+    });
   }
-  function pauseGame(){ if(!currentGame || currentGame.paused || currentGame.over) return; currentGame.pause(); UI.showPauseMenu(); }
-  function resumeGame(){ if(!currentGame) return; UI.closeModal(); currentGame.resume(); }
-  function restartGame(){ if(!currentGame) return; const d = currentGameDef; currentGame.stop(); currentGame = null; UI.closeModal(); openGame(d); }
-  function closeGame(){
-    if(currentGame){ currentGame.stop(); currentGame = null; }
-    UI.closeModal(); currentGameDef = null;
+  function pause() { if (!cur || cur.paused || cur.over) return; cur.pause(); UI.showPauseMenu(); }
+  function resume() { if (!cur) return; UI.closeModal(); cur.resume(); }
+  function restart() {
+    if (!cur) return;
+    const d = def;
+    cur.stop(); cur = null; UI.closeModal();
+    openGame(d);
+  }
+  function close() {
+    if (cur) { cur.stop(); cur = null; }
+    UI.closeModal(); def = null;
     UI.showScreen('menu'); UI.renderMenu();
   }
-  return { openGame, pauseGame, resumeGame, restartGame, closeGame };
+  return { openGame, pause, resume, restart, close, pauseGame: pause, resumeGame: resume, restartGame: restart, closeGame: close };
 })();
 
-/* ============ BOOTSTRAP ============ */
+/* ============================================================
+   BOOTSTRAP
+   ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
-  Storage.init();
-  Audio.setEnabled(Storage.getSetting('sound'));
-  UI.renderMenu();
+  // Splash hide
+  setTimeout(() => {
+    const s = document.getElementById('splash');
+    if (s) { s.classList.add('hide'); setTimeout(() => s.remove(), 500); }
+  }, 800);
 
-  document.getElementById('nav-achievements').addEventListener('click', () => { Audio.click(); UI.renderAchievements(); UI.showScreen('achievements'); });
-  document.getElementById('nav-settings').addEventListener('click', () => { Audio.click(); UI.showScreen('settings'); });
+  // Auth flow
+  const cur = Auth.init();
+  if (cur) {
+    Storage.load();
+    Audio.setEnabled(Storage.getSetting('sound'));
+    UI.showScreen('menu');
+    UI.renderMenu();
+  } else {
+    UI.showScreen('login');
+  }
+
+  // Login screen handlers
+  const errEl = document.getElementById('login-error');
+  function err(msg) { errEl.textContent = msg; }
+  function clearErr() { errEl.textContent = ''; }
+
+  document.getElementById('login-btn').addEventListener('click', () => {
+    clearErr();
+    const u = document.getElementById('login-username').value;
+    const p = document.getElementById('login-password').value;
+    const r = Auth.login(u, p);
+    if (!r.ok) { err(r.err); return; }
+    Audio.unlock(); Audio.click();
+    Storage.load();
+    Audio.setEnabled(Storage.getSetting('sound'));
+    UI.showScreen('menu'); UI.renderMenu();
+  });
+
+  document.getElementById('register-btn').addEventListener('click', () => {
+    clearErr();
+    const u = document.getElementById('login-username').value;
+    const p = document.getElementById('login-password').value;
+    const r = Auth.register(u, p);
+    if (!r.ok) { err(r.err); return; }
+    const lr = Auth.login(u, p);
+    if (!lr.ok) { err(lr.err); return; }
+    Audio.unlock(); Audio.click();
+    Storage.load();
+    Audio.setEnabled(Storage.getSetting('sound'));
+    UI.showScreen('menu'); UI.renderMenu();
+  });
+
+  document.getElementById('guest-btn').addEventListener('click', () => {
+    clearErr();
+    Auth.loginAsGuest();
+    Audio.unlock(); Audio.click();
+    Storage.load();
+    Audio.setEnabled(Storage.getSetting('sound'));
+    UI.showScreen('menu'); UI.renderMenu();
+  });
+
+  document.getElementById('login-password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('login-btn').click();
+  });
+
+  // Menu handlers
+  document.getElementById('nav-achievements').addEventListener('click', () => {
+    Audio.click(); UI.renderAchievements(); UI.showScreen('achievements');
+  });
+  document.getElementById('nav-settings').addEventListener('click', () => {
+    Audio.click();
+    const u = Auth.getCurrent();
+    document.getElementById('settings-user').textContent = u === 'guest' ? 'Guest' : (u || 'Guest');
+    document.getElementById('set-sound').checked = Storage.getSetting('sound');
+    document.getElementById('set-vibration').checked = Storage.getSetting('vibration');
+    UI.showScreen('settings');
+  });
   document.querySelectorAll('[data-back]').forEach(btn => {
     btn.addEventListener('click', () => { Audio.click(); UI.showScreen('menu'); UI.renderMenu(); });
   });
+
+  // Game HUD
   document.getElementById('game-back').addEventListener('click', () => { Audio.click(); Router.closeGame(); });
   document.getElementById('game-pause').addEventListener('click', () => { Audio.click(); Router.pauseGame(); });
 
-  const sndToggle = document.getElementById('set-sound');
-  const vibToggle = document.getElementById('set-vibration');
-  sndToggle.checked = Storage.getSetting('sound');
-  vibToggle.checked = Storage.getSetting('vibration');
-  sndToggle.addEventListener('change', () => { Storage.setSetting('sound', sndToggle.checked); Audio.setEnabled(sndToggle.checked); if(sndToggle.checked) Audio.click(); });
-  vibToggle.addEventListener('change', () => { Storage.setSetting('vibration', vibToggle.checked); Audio.click(); });
-
+  // Settings
+  document.getElementById('set-sound').addEventListener('change', e => {
+    Storage.setSetting('sound', e.target.checked);
+    Audio.setEnabled(e.target.checked);
+    if (e.target.checked) Audio.click();
+  });
+  document.getElementById('set-vibration').addEventListener('change', e => {
+    Storage.setSetting('vibration', e.target.checked);
+    Audio.click();
+  });
+  document.getElementById('btn-logout').addEventListener('click', () => {
+    UI.showModal({
+      title: 'Logout?',
+      body: 'Data Anda akan tersimpan. Login kembali untuk akses.',
+      actions: [
+        { label: 'Logout', onClick: () => { Auth.logout(); UI.closeModal(); UI.showScreen('login'); } },
+        { label: 'Cancel', primary: true, onClick: () => UI.closeModal() }
+      ]
+    });
+  });
   document.getElementById('btn-reset').addEventListener('click', () => {
     UI.showModal({
-      title:'⚠️ Reset Data?',
-      body:'Semua highscore, achievement, dan pengaturan akan dihapus permanen.',
-      actions:[
-        {label:'Ya, Reset', onClick:() => { Storage.reset(); Audio.setEnabled(true); UI.closeModal(); UI.renderMenu(); UI.toast('Data direset'); }},
-        {label:'Batal', primary:true, onClick:() => UI.closeModal()}
+      title: '⚠️ Reset Data?',
+      body: 'Semua highscore & achievement untuk akun ini akan dihapus.',
+      actions: [
+        { label: 'Ya, Reset', onClick: () => { Storage.reset(); UI.closeModal(); UI.renderMenu(); UI.toast('Data direset'); } },
+        { label: 'Batal', primary: true, onClick: () => UI.closeModal() }
       ]
     });
   });
 
+  // Auto-pause on visibility
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Router.pauseGame(); });
+
+  // Audio unlock
   const unlock = () => { Audio.unlock(); document.removeEventListener('touchstart', unlock); document.removeEventListener('click', unlock); };
-  document.addEventListener('touchstart', unlock, {once:true});
-  document.addEventListener('click', unlock, {once:true});
-
-  document.addEventListener('visibilitychange', () => { if(document.hidden) Router.pauseGame(); });
-
-  setTimeout(() => {
-    const s = document.getElementById('splash');
-    if(s){ s.classList.add('hide'); setTimeout(() => s.remove(), 500); }
-  }, 900);
+  document.addEventListener('touchstart', unlock, { once: true });
+  document.addEventListener('click', unlock, { once: true });
 });
 </script>
 </body>
